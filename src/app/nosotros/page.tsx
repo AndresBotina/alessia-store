@@ -1,16 +1,46 @@
 import type { Metadata } from "next";
-import { tienda } from "@/config/tienda";
+import Image from "next/image";
+import Link from "next/link";
+import { contenido } from "@/config/contenido";
+import "@/lib/inicio"; // valida contenido.ts al compilar
 
 export const metadata: Metadata = { title: "Nosotros" };
 
 export default function Nosotros() {
+  const { parrafos, invitacion, foto } = contenido.nosotros;
+
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <h1 className="text-3xl font-semibold sm:text-4xl">Nosotros</h1>
-      {/* TODO: reemplazar por la historia real de la marca. */}
-      <p className="mt-3 max-w-prose">
-        Muy pronto te contaremos la historia de {tienda.nombre}.
-      </p>
+    <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 sm:px-6 md:grid-cols-2 md:gap-12 md:py-16">
+      <div>
+        <h1 className="text-3xl font-semibold sm:text-4xl">Nosotros</h1>
+        {parrafos
+          .filter((p) => p.trim())
+          .map((p) => (
+            <p key={p} className="mt-4 max-w-prose">
+              {p}
+            </p>
+          ))}
+        {invitacion && (
+          <Link
+            href="/contacto"
+            className="mt-4 inline-flex min-h-11 items-center font-medium underline underline-offset-4 hover:text-acento-oscuro"
+          >
+            {invitacion}
+          </Link>
+        )}
+      </div>
+      {foto && (
+        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl">
+          <Image
+            src={foto.src}
+            alt={foto.alt}
+            fill
+            loading="eager"
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="object-cover"
+          />
+        </div>
+      )}
     </div>
   );
 }

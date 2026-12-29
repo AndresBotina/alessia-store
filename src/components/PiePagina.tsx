@@ -21,7 +21,7 @@ export default function PiePagina() {
               href={enlaceWhatsApp()}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-acento underline underline-offset-4 hover:text-acento-oscuro"
+              className="font-medium text-texto underline underline-offset-4 hover:text-acento-oscuro"
             >
               WhatsApp<span className="sr-only"> (abre en una pestaña nueva)</span>
             </a>
@@ -32,7 +32,7 @@ export default function PiePagina() {
                 href={instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-acento underline underline-offset-4 hover:text-acento-oscuro"
+                className="font-medium text-texto underline underline-offset-4 hover:text-acento-oscuro"
               >
                 Instagram<span className="sr-only"> (abre en una pestaña nueva)</span>
               </a>
@@ -48,7 +48,7 @@ export default function PiePagina() {
           </li>
         </ul>
       </div>
-      <p className="border-t border-borde px-4 py-4 text-center text-sm">
+      <p data-fin-pagina className="border-t border-borde px-4 py-4 text-center text-sm">
         © {anio} {tienda.nombre}
       </p>
     </footer>

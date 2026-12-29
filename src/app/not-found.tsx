@@ -7,7 +7,7 @@ export default function NoEncontrada() {
       <p className="mt-3 max-w-prose">La página que buscas no existe o cambió de dirección.</p>
       <Link
         href="/"
-        className="mt-6 inline-block font-medium text-acento underline underline-offset-4 hover:text-acento-oscuro"
+        className="mt-6 inline-block font-medium text-texto underline underline-offset-4 hover:text-acento-oscuro"
       >
         Volver al inicio
       </Link>

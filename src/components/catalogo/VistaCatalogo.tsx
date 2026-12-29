@@ -32,7 +32,7 @@ type Props = {
 };
 
 const claseBotonTexto =
-  "min-h-11 font-medium text-acento underline underline-offset-4 hover:text-acento-oscuro";
+  "min-h-11 font-medium text-texto underline underline-offset-4 hover:text-acento-oscuro";
 
 export default function VistaCatalogo({
   productos,

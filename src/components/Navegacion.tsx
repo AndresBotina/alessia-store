@@ -30,7 +30,7 @@ export default function Navegacion({ enlaces }: { enlaces: EnlaceNav[] }) {
 
   const claseEnlace = (href: string) =>
     `rounded-md px-3 py-2 font-medium transition-colors hover:text-acento-oscuro ${
-      esActual(href) ? "text-acento underline underline-offset-8" : "text-texto"
+      esActual(href) ? "text-texto underline underline-offset-8" : "text-texto"
     }`;
 
   return (

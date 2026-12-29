@@ -78,7 +78,7 @@ export default function FichaProducto({ producto, guiaTallas, children }: Props)
       <div className="flex min-w-0 flex-col gap-6">
         <div>
           <h1 className="text-3xl font-semibold sm:text-4xl">{producto.nombre}</h1>
-          <p className="mt-2 text-2xl font-semibold text-acento">
+          <p className="mt-2 text-2xl font-semibold text-texto">
             {formatearPrecio(producto.precio)}
           </p>
           {!disponible && (
@@ -120,7 +120,7 @@ export default function FichaProducto({ producto, guiaTallas, children }: Props)
         {guiaTallas}
 
         {/* Barra fija en celular y tablet; globals.css le reserva el espacio. */}
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-borde bg-superficie px-4 py-3 lg:static lg:border-0 lg:bg-transparent lg:p-0">
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-borde bg-superficie px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:static lg:border-0 lg:bg-transparent lg:p-0">
           <a
             href={enlaceWhatsApp(mensaje)}
             target="_blank"

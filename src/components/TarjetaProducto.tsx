@@ -26,14 +26,14 @@ export default function TarjetaProducto({
 
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-borde bg-superficie has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-acento">
-      <div className="relative aspect-[4/5] bg-fondo">
+      <div className="relative aspect-[4/5] overflow-hidden bg-fondo">
         <Image
           src={foto.src}
           alt={foto.alt}
           fill
           loading={cargaInmediata ? "eager" : "lazy"}
           sizes="(min-width: 768px) 33vw, 50vw"
-          className="object-cover"
+          className="object-cover duration-300 motion-safe:transition-transform motion-safe:group-hover:scale-[1.02]"
         />
         {!producto.disponible && (
           <span className="absolute top-3 left-3 rounded-full bg-texto px-3 py-1 text-xs font-medium text-superficie">
@@ -51,7 +51,7 @@ export default function TarjetaProducto({
             {producto.nombre}
           </Link>
         </Titulo>
-        <p className="font-semibold text-acento sm:text-lg">
+        <p className="font-semibold text-texto sm:text-lg">
           {formatearPrecio(producto.precio)}
         </p>
         <ul className="mt-auto flex items-center gap-1.5 pt-1.5" aria-label="Colores">

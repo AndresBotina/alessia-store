@@ -20,9 +20,15 @@ export const tienda = {
     numero: "570000000000",
   },
 
+  // TODO: ciudad. Vacía no se muestra.
+  ciudad: "" as string,
+
+  // TODO: horario de atención. Vacío no se muestra.
+  horario: "" as string,
+
   instagram: {
     // TODO: usuario real, sin "@". Mientras esté vacío no se muestra el enlace.
-    usuario: "",
+    usuario: "" as string,
   },
 } as const;
 
@@ -32,6 +38,6 @@ export function enlaceWhatsApp(mensaje?: string): string {
 }
 
 export function enlaceInstagram(): string | null {
-  const usuario: string = tienda.instagram.usuario;
+  const usuario = tienda.instagram.usuario;
   return usuario ? `https://www.instagram.com/${usuario}/` : null;
 }

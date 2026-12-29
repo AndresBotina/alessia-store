@@ -3,7 +3,7 @@ import type { GuiaTallas } from "@/lib/guias-tallas";
 export default function TablaTallas({ guia }: { guia: GuiaTallas }) {
   return (
     <details>
-      <summary className="min-h-11 cursor-pointer py-2 font-medium text-acento hover:text-acento-oscuro">
+      <summary className="min-h-11 cursor-pointer py-2 font-medium text-texto hover:text-acento-oscuro">
         Guía de tallas
       </summary>
       <div className="overflow-x-auto">

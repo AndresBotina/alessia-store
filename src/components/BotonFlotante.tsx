@@ -1,7 +1,10 @@
 import { enlaceWhatsApp } from "@/config/tienda";
 import { MENSAJE_DUDAS } from "@/lib/mensajes";
 
-/** Dudas generales. En la ficha de producto lo oculta globals.css. */
+/**
+ * Dudas generales. globals.css lo oculta en la ficha de
+ * producto y reserva su espacio al final de las demás páginas.
+ */
 export default function BotonFlotante() {
   return (
     <a
@@ -9,7 +12,7 @@ export default function BotonFlotante() {
       href={enlaceWhatsApp(MENSAJE_DUDAS)}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed right-4 bottom-4 z-30 flex h-14 min-w-14 items-center justify-center gap-2 rounded-full bg-acento px-4 font-medium text-superficie shadow-md hover:bg-acento-oscuro sm:px-5"
+      className="fixed right-[calc(1rem+env(safe-area-inset-right))] bottom-[calc(1rem+env(safe-area-inset-bottom))] z-30 flex h-13 w-13 items-center justify-center gap-2 rounded-full bg-texto font-medium text-superficie shadow-md ring-2 ring-superficie sm:w-auto sm:px-5"
     >
       <svg
         aria-hidden="true"

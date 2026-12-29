@@ -20,7 +20,7 @@ export default function VolverCatalogo({ categoria }: { categoria: Categoria }) 
       href={href}
       scroll={false} // la posición la pone el catálogo al montarse
       onNavigate={pedirRestauracion}
-      className="inline-flex min-h-11 items-center gap-2 font-medium text-acento underline underline-offset-4 hover:text-acento-oscuro"
+      className="inline-flex min-h-11 items-center gap-2 font-medium text-texto underline underline-offset-4 hover:text-acento-oscuro"
     >
       <svg
         aria-hidden="true"

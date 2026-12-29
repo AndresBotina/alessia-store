@@ -35,6 +35,8 @@ const marcarUrlConFiltros = `if(/[?&](${[...CLAVES_FILTRO, "orden"].join("|")})=
 
 export const viewport: Viewport = {
   themeColor: "#faf5ee",
+  // Necesario para que env(safe-area-inset-*) tenga valor en iPhone.
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

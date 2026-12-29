@@ -74,18 +74,37 @@ html[data-url-con-filtros] [data-vista-estatica] {
   }
 }
 
-/* Ficha de producto: la barra fija de pedido (celular y tablet) no debe tapar
-   el pie de página ni el elemento enfocado, y reemplaza al botón flotante. */
+/* Espacio al final de cada página para que el botón flotante no tape lo
+   último, y al desplazarse con el teclado para que no tape el foco. */
+html {
+  scroll-padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));
+}
+
+[data-fin-pagina] {
+  padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));
+}
+
+/* Con viewport-fit=cover, el contenido no debe quedar bajo la muesca. */
+body {
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+}
+
+/* Ficha de producto: la barra fija de pedido (celular y tablet) reemplaza al
+   botón flotante y no debe tapar el pie de página ni el elemento enfocado. */
 body:has([data-ficha]) [data-boton-flotante] {
   display: none;
 }
 
+body:has([data-ficha]) [data-fin-pagina] {
+  padding-bottom: 1rem;
+}
+
 @media (width < 64rem) {
   html:has([data-ficha]) {
-    scroll-padding-bottom: 6rem;
+    scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom));
   }
 
   body:has([data-ficha]) {
-    padding-bottom: 4.5rem;
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
   }
 }

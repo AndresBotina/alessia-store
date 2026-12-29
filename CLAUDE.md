@@ -38,10 +38,10 @@ src/
   app/
     layout.tsx                 fuentes (next/font), Encabezado, PiePagina, enlace "Saltar al contenido"
     globals.css                colores y fuentes como variables (@theme)
-    page.tsx                   inicio TEMPORAL (muestra colores, tipografías y una tarjeta)
+    page.tsx                   inicio: portada, tipos, destacadas, compra y cierre
     catalogo/[categoria]/      una página por categoría: grilla y filtros
     producto/[slug]/           una ficha por producto
-    nosotros/  contacto/       páginas mínimas
+    nosotros/  contacto/       textos en config/contenido.ts
     not-found.tsx              404 en español
     icon.svg                   favicon
   components/
@@ -49,6 +49,8 @@ src/
     Navegacion.tsx             cliente: menú de escritorio y de celular
     PiePagina.tsx
     TarjetaProducto.tsx        enlaza a la ficha
+    FilaTarjetas.tsx           fila centrada para 1 a 4 tarjetas o más
+    BotonWhatsApp.tsx          botón principal para escribir
     BotonFlotante.tsx          WhatsApp para dudas (oculto en la ficha)
     catalogo/
       Catalogo.tsx             cliente: conecta filtros y orden con la URL
@@ -60,12 +62,14 @@ src/
       Galeria.tsx              pista con scroll-snap y miniaturas
       GrupoOpciones.tsx        botones de opción de color y talla
       VolverCatalogo.tsx  TablaTallas.tsx
-  config/tienda.ts             nombre, urlSitio, WhatsApp, Instagram (con TODO)
+  config/tienda.ts             nombre, urlSitio, WhatsApp, Instagram, ciudad, horario
+  config/contenido.ts          textos y fotos de Inicio, Nosotros y Contacto; datos de compra
   data/productos.json          fuente única de productos
   data/guias-tallas.json       guías por categoría (vacío: no hay medidas reales)
   lib/
     productos.ts               tipos, validación y categorías
     catalogo.ts                filtros, orden y URL (lógica pura; no importa el JSON)
+    inicio.ts                  destacadas, tarjetas de tipos y validación de contenido.ts
     mensajes.ts                textos que se envían por WhatsApp
     guias-tallas.ts            tipo y validación de las guías de tallas
     ultimo-catalogo.ts         última URL y posición del catálogo (sessionStorage)
@@ -95,14 +99,24 @@ public/fotos/                  fotos de producto (hoy, SVG provisionales)
 
 | Ruta                    | Estado                                              |
 | ----------------------- | --------------------------------------------------- |
-| `/`                     | Inicio temporal (fase 1)                            |
+| `/`                     | Inicio (fase 4)                                     |
 | `/catalogo/[categoria]` | Grilla con filtros y orden (fase 2)                 |
-| `/nosotros`             | Página mínima                                       |
-| `/contacto`             | Página mínima con enlace a WhatsApp                 |
+| `/nosotros`             | Texto y foto (fase 4)                               |
+| `/contacto`             | WhatsApp, Instagram, ciudad y horario               |
 | `/producto/[slug]`      | Ficha con pedido por WhatsApp (fase 3)              |
 
 No dejar enlaces rotos ni anclas temporales: cada enlace interno debe
 llevar a una página que exista.
+
+## Inicio y contenido
+
+- Un dato vacío de `contenido.ts` o `tienda.ts` no se muestra; si falta todo
+  un bloque, tampoco aparece. Nunca rellenarlo con datos inventados.
+- "Tipos" muestra tipos con una sola categoría y categorías cuando hay
+  varias. Evita repetir las fotos de "Destacadas" si hay otra del grupo.
+- Destacadas: hasta 4 con `destacado: true` y disponibles.
+- El botón flotante siempre está visible (salvo en la ficha). `globals.css`
+  reserva su espacio en `[data-fin-pagina]` y respeta el área segura.
 
 ## Catálogo
 
@@ -143,6 +157,8 @@ llevar a una página que exista.
 - Colores (clases de Tailwind `bg-*`, `text-*`, `border-*`):
   `fondo` #FAF5EE · `superficie` #FFFFFF · `texto` #3B2A22 · `acento` #A4553A
   · `borde` #E8DDD0. `acento-oscuro` #8A4630 solo para `:hover`.
+- `acento` (terracota) solo en botones principales, opciones elegidas y foco.
+  Precios, enlaces (subrayados) y botón flotante van en `texto`.
 - Contrastes medidos: texto/fondo 12,57:1; acento/fondo 4,92:1;
   blanco/acento 5,33:1; borde/fondo 1,23:1.
 - `borde` es **solo decorativo** (divisores, contornos de tarjetas). Si un
@@ -179,4 +195,6 @@ llevar a una página que exista.
 - Reemplazar las fotos provisionales de `public/fotos/` y las tallas agotadas
   de ejemplo de `productos.json`.
 - Medidas reales para `src/data/guias-tallas.json`.
-- Texto real de `/nosotros`.
+- `src/config/tienda.ts`: ciudad y horario.
+- `src/config/contenido.ts`: envíos, cambios, medios de pago, foto de portada,
+  y texto y foto de Nosotros.

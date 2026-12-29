@@ -131,10 +131,6 @@ export function productosDeCategoria(slug: string): Producto[] {
   return productos.filter((p) => p.categoria.slug === slug);
 }
 
-export function productosDestacados(): Producto[] {
-  return productos.filter((p) => p.destacado);
-}
-
 export function obtenerProducto(slug: string): Producto | undefined {
   return productos.find((p) => p.slug === slug);
 }

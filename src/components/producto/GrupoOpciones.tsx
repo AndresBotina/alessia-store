@@ -61,7 +61,7 @@ export default function GrupoOpciones({
         ))}
       </div>
       {error && (
-        <p id={idError} className="mt-2 font-medium text-acento-oscuro">
+        <p id={idError} className="mt-2 border-l-4 border-texto pl-2 font-medium">
           {error}
         </p>
       )}

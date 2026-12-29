@@ -142,11 +142,11 @@ export default function PanelFiltros({ productos, filtros, seleccion, onAplicar 
           />
         </div>
 
-        <div className="flex items-center gap-4 border-t border-borde bg-superficie p-4">
+        <div className="flex items-center gap-4 border-t border-borde bg-superficie p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
           <button
             type="button"
             onClick={() => setBorrador(SELECCION_VACIA)}
-            className="min-h-11 font-medium text-acento underline underline-offset-4 hover:text-acento-oscuro"
+            className="min-h-11 font-medium text-texto underline underline-offset-4 hover:text-acento-oscuro"
           >
             Limpiar filtros
           </button>
