@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { enlaceInstagram, enlaceWhatsApp, tienda } from "@/config/tienda";
+import { MENSAJE_DUDAS } from "@/lib/mensajes";
 
 export default function PiePagina() {
   const instagram = enlaceInstagram();
@@ -18,7 +19,7 @@ export default function PiePagina() {
         <ul className="flex flex-col gap-2 text-sm">
           <li>
             <a
-              href={enlaceWhatsApp()}
+              href={enlaceWhatsApp(MENSAJE_DUDAS)}
               target="_blank"
               rel="noopener noreferrer"
               className="font-medium text-texto underline underline-offset-4 hover:text-acento-oscuro"

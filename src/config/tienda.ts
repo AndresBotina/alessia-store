@@ -14,10 +14,8 @@ export const tienda = {
   urlSitio: "https://alessia-quality.vercel.app",
 
   whatsapp: {
-    // TODO: número real con indicativo de país y sin "+" ni espacios
-    // (p. ej. 573001234567). El valor actual es inválido a propósito, para
-    // que los enlaces no lleguen a un número ajeno.
-    numero: "570000000000",
+    // Con indicativo de país (57) y sin "+" ni espacios.
+    numero: "573227513539",
   },
 
   // TODO: ciudad. Vacía no se muestra.
