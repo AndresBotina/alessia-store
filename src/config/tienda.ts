@@ -9,6 +9,10 @@ export const tienda = {
 
   nombre: "Alessia",
 
+  // TODO: cambiar por el dominio definitivo, con https:// y sin "/" al final.
+  // Se usa en los enlaces a productos de los mensajes de WhatsApp.
+  urlSitio: "https://DIRECCION-DE-VERCEL",
+
   whatsapp: {
     // TODO: número real con indicativo de país y sin "+" ni espacios
     // (p. ej. 573001234567). El valor actual es inválido a propósito, para

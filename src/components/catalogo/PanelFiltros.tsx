@@ -16,6 +16,7 @@ type Props = {
   productos: ProductoCatalogo[];
   filtros: Filtro[];
   seleccion: Seleccion;
+  /** Debe reemplazar la entrada actual del historial, no agregar otra. */
   onAplicar: (seleccion: Seleccion) => void;
 };
 
@@ -34,19 +35,46 @@ export default function PanelFiltros({ productos, filtros, seleccion, onAplicar 
   const textoTotal = total === 1 ? "1 resultado" : `${total} resultados`;
   const cerrar = () => dialogoRef.current?.close();
 
+  // Abrir el panel agrega una entrada al historial con la misma URL, para que
+  // Atrás solo lo cierre. Es true mientras esa entrada siga sin consumirse.
+  const entradaPropia = useRef(false);
+
   function abrir() {
     setBorrador(seleccion); // descarta el borrador anterior
     dialogoRef.current?.showModal();
+    window.history.pushState(null, "", window.location.href);
+    entradaPropia.current = true;
   }
 
-  // Se cierra con el botón Atrás del celular y al pasar al ancho de
-  // computador, donde los filtros están en la columna lateral.
+  function alCerrar() {
+    botonRef.current?.focus();
+    if (entradaPropia.current) {
+      entradaPropia.current = false;
+      window.history.back();
+    }
+  }
+
+  function aplicar() {
+    if (JSON.stringify(borrador) !== JSON.stringify(seleccion)) {
+      // La URL nueva reemplaza la entrada del panel: un solo Atrás la deshace.
+      entradaPropia.current = false;
+      onAplicar(borrador);
+    }
+    cerrar();
+  }
+
+  // También se cierra al pasar al ancho de computador, donde los filtros
+  // están en la columna lateral.
   useEffect(() => {
     const computador = window.matchMedia("(min-width: 64rem)");
-    window.addEventListener("popstate", cerrar);
+    const alRetroceder = () => {
+      entradaPropia.current = false;
+      cerrar();
+    };
+    window.addEventListener("popstate", alRetroceder);
     computador.addEventListener("change", cerrar);
     return () => {
-      window.removeEventListener("popstate", cerrar);
+      window.removeEventListener("popstate", alRetroceder);
       computador.removeEventListener("change", cerrar);
     };
   }, []);
@@ -75,7 +103,7 @@ export default function PanelFiltros({ productos, filtros, seleccion, onAplicar 
       <dialog
         ref={dialogoRef}
         aria-labelledby={idTitulo}
-        onClose={() => botonRef.current?.focus()}
+        onClose={alCerrar}
         onClick={(e) => {
           if (e.target === e.currentTarget) cerrar(); // clic en el fondo oscuro
         }}
@@ -124,10 +152,7 @@ export default function PanelFiltros({ productos, filtros, seleccion, onAplicar 
           </button>
           <button
             type="button"
-            onClick={() => {
-              cerrar();
-              onAplicar(borrador);
-            }}
+            onClick={aplicar}
             className="min-h-11 flex-1 rounded-md bg-acento px-4 font-medium text-superficie hover:bg-acento-oscuro"
           >
             Ver {textoTotal}

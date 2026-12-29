@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { formatearPrecio } from "@/lib/formato";
 import type { ProductoCatalogo } from "@/lib/catalogo";
 
@@ -12,7 +13,7 @@ type Props = {
 
 const MAX_COLORES = 4;
 
-// Fase 3: esta tarjeta enlazará a /producto/[slug]. Por ahora no enlaza.
+// Toda la tarjeta es clicable: el enlace del título se extiende con after:.
 export default function TarjetaProducto({
   producto,
   nivelTitulo = "h3",
@@ -24,7 +25,7 @@ export default function TarjetaProducto({
   const restantes = producto.colores.slice(MAX_COLORES);
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-lg border border-borde bg-superficie">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-borde bg-superficie has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-acento">
       <div className="relative aspect-[4/5] bg-fondo">
         <Image
           src={foto.src}
@@ -42,7 +43,14 @@ export default function TarjetaProducto({
       </div>
 
       <div className="flex flex-1 flex-col gap-1.5 p-3 sm:p-4">
-        <Titulo className="leading-snug font-semibold sm:text-lg">{producto.nombre}</Titulo>
+        <Titulo className="leading-snug font-semibold sm:text-lg">
+          <Link
+            href={`/producto/${producto.slug}`}
+            className="outline-none group-hover:text-acento-oscuro after:absolute after:inset-0"
+          >
+            {producto.nombre}
+          </Link>
+        </Titulo>
         <p className="font-semibold text-acento sm:text-lg">
           {formatearPrecio(producto.precio)}
         </p>

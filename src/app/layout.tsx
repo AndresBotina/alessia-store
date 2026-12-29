@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Fraunces } from "next/font/google";
+import BotonFlotante from "@/components/BotonFlotante";
 import Encabezado from "@/components/Encabezado";
 import PiePagina from "@/components/PiePagina";
 import { tienda } from "@/config/tienda";
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <PiePagina />
+        <BotonFlotante />
       </body>
     </html>
   );

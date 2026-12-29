@@ -14,7 +14,10 @@
     "cuidados": ["Lavar a máquina en agua fría", "No usar blanqueador", "Secar a la sombra"],
     "descripcion": "Camisa de manga larga con botones y pantalón con resorte en la cintura. Ideal para noches frescas.",
     "fotos": [
-      { "src": "/fotos/provisional-1.svg", "alt": "Foto provisional de la pijama larga de rayas" }
+      { "src": "/fotos/provisional-1-azul-cielo-frente.svg", "alt": "Pijama larga de rayas en color azul cielo, vista de frente (foto provisional)", "color": "Azul cielo" },
+      { "src": "/fotos/provisional-1-azul-cielo-detalle.svg", "alt": "Pijama larga de rayas en color azul cielo, detalle de la tela (foto provisional)", "color": "Azul cielo" },
+      { "src": "/fotos/provisional-1-rosa-palo-frente.svg", "alt": "Pijama larga de rayas en color rosa palo, vista de frente (foto provisional)", "color": "Rosa palo" },
+      { "src": "/fotos/provisional-1-rosa-palo-detalle.svg", "alt": "Pijama larga de rayas en color rosa palo, detalle de la tela (foto provisional)", "color": "Rosa palo" }
     ],
     "destacado": true,
     "disponible": true
@@ -26,6 +29,7 @@
     "tipo": "Short",
     "precio": 69900,
     "tallas": ["XS", "S", "M", "L"],
+    "tallasAgotadas": ["XS"],
     "colores": [
       { "nombre": "Arena", "hex": "#D9C7AE" },
       { "nombre": "Verde salvia", "hex": "#B5C3AE" }
@@ -34,7 +38,10 @@
     "cuidados": ["Lavar a mano o en ciclo delicado", "Planchar a temperatura media"],
     "descripcion": "Blusa de tiras y short suelto, pensada para clima cálido.",
     "fotos": [
-      { "src": "/fotos/provisional-2.svg", "alt": "Foto provisional de la pijama corta de short" }
+      { "src": "/fotos/provisional-2-arena-frente.svg", "alt": "Pijama corta de short en color arena, vista de frente (foto provisional)", "color": "Arena" },
+      { "src": "/fotos/provisional-2-arena-detalle.svg", "alt": "Pijama corta de short en color arena, detalle de la tela (foto provisional)", "color": "Arena" },
+      { "src": "/fotos/provisional-2-verde-salvia-frente.svg", "alt": "Pijama corta de short en color verde salvia, vista de frente (foto provisional)", "color": "Verde salvia" },
+      { "src": "/fotos/provisional-2-verde-salvia-detalle.svg", "alt": "Pijama corta de short en color verde salvia, detalle de la tela (foto provisional)", "color": "Verde salvia" }
     ],
     "destacado": true,
     "disponible": true
@@ -46,6 +53,7 @@
     "tipo": "Batola",
     "precio": 74900,
     "tallas": ["S", "M", "L", "XL"],
+    "tallasAgotadas": ["S", "XL"],
     "colores": [
       { "nombre": "Lila", "hex": "#CFC2DA" }
     ],

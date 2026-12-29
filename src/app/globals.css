@@ -73,3 +73,19 @@ html[data-url-con-filtros] [data-vista-estatica] {
     visibility: visible;
   }
 }
+
+/* Ficha de producto: la barra fija de pedido (celular y tablet) no debe tapar
+   el pie de página ni el elemento enfocado, y reemplaza al botón flotante. */
+body:has([data-ficha]) [data-boton-flotante] {
+  display: none;
+}
+
+@media (width < 64rem) {
+  html:has([data-ficha]) {
+    scroll-padding-bottom: 6rem;
+  }
+
+  body:has([data-ficha]) {
+    padding-bottom: 4.5rem;
+  }
+}

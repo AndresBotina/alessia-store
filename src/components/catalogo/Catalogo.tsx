@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { startTransition, useOptimistic } from "react";
+import { startTransition, useEffect, useLayoutEffect, useOptimistic } from "react";
 import VistaCatalogo from "@/components/catalogo/VistaCatalogo";
 import {
   escribirEstado,
@@ -10,6 +10,7 @@ import {
   type Filtro,
   type ProductoCatalogo,
 } from "@/lib/catalogo";
+import { guardarPosicion, recordarCatalogo, restaurarPosicion } from "@/lib/ultimo-catalogo";
 
 type Props = { productos: ProductoCatalogo[]; filtros: Filtro[] };
 
@@ -23,16 +24,25 @@ export default function Catalogo({ productos, filtros }: Props) {
   // se pisan mientras la URL termina de cambiar.
   const [estado, setEstado] = useOptimistic(leerEstado(params, filtros));
 
-  function cambiar(nuevo: EstadoCatalogo) {
+  // Para "Volver al catálogo" desde la ficha de un producto.
+  const consultaActual = params.toString();
+  useLayoutEffect(restaurarPosicion, []);
+  useEffect(recordarCatalogo, [pathname, consultaActual]);
+
+  function cambiar(nuevo: EstadoCatalogo, { reemplazar } = { reemplazar: false }) {
     const consulta = escribirEstado(nuevo);
     if (consulta === escribirEstado(estado)) return;
     startTransition(() => {
       setEstado(nuevo);
-      router.push(consulta ? `${pathname}?${consulta}` : pathname, { scroll: false });
+      const url = consulta ? `${pathname}?${consulta}` : pathname;
+      if (reemplazar) router.replace(url, { scroll: false });
+      else router.push(url, { scroll: false });
     });
   }
 
   return (
-    <VistaCatalogo productos={productos} filtros={filtros} estado={estado} onCambiar={cambiar} />
+    <div onClickCapture={guardarPosicion}>
+      <VistaCatalogo productos={productos} filtros={filtros} estado={estado} onCambiar={cambiar} />
+    </div>
   );
 }

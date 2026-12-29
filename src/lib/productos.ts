@@ -1,5 +1,5 @@
 import datos from "@/data/productos.json";
-import { obtenerFiltros } from "@/lib/catalogo";
+import { obtenerFiltros, tallasPedibles } from "@/lib/catalogo";
 
 export type Categoria = {
   /** Segmento de URL: /catalogo/[slug] */
@@ -18,6 +18,8 @@ export type Foto = {
   src: string;
   /** Texto alternativo descriptivo, obligatorio */
   alt: string;
+  /** Nombre de uno de los colores del producto: al elegirlo se muestra esta foto */
+  color?: string;
 };
 
 export type Producto = {
@@ -28,6 +30,8 @@ export type Producto = {
   /** Pesos colombianos, entero sin decimales */
   precio: number;
   tallas: string[];
+  /** Tallas de `tallas` que hoy no se pueden pedir */
+  tallasAgotadas?: string[];
   colores: Color[];
   tela: string;
   cuidados: string[];
@@ -67,6 +71,20 @@ function validar(lista: Producto[]): Producto[] {
     if (p.fotos.length === 0) throw new Error(`${donde}: necesita al menos una foto`);
     for (const f of p.fotos) {
       if (!f.alt.trim()) throw new Error(`${donde}: foto sin texto alternativo`);
+      if (f.color !== undefined && !p.colores.some((c) => c.nombre === f.color)) {
+        throw new Error(`${donde}: la foto ${f.src} tiene el color "${f.color}", que no está en colores`);
+      }
+    }
+    if (p.tallas.length === 0 || p.colores.length === 0) {
+      throw new Error(`${donde}: necesita al menos una talla y un color`);
+    }
+    for (const t of p.tallasAgotadas ?? []) {
+      if (!p.tallas.includes(t)) {
+        throw new Error(`${donde}: la talla agotada "${t}" no está en tallas`);
+      }
+    }
+    if (p.disponible && tallasPedibles(p).length === 0) {
+      throw new Error(`${donde}: todas las tallas están agotadas; usa "disponible": false`);
     }
     for (const c of p.colores) {
       if (!HEX.test(c.hex)) throw new Error(`${donde}: color "${c.nombre}" con hex inválido`);
@@ -115,4 +133,16 @@ export function productosDeCategoria(slug: string): Producto[] {
 
 export function productosDestacados(): Producto[] {
   return productos.filter((p) => p.destacado);
+}
+
+export function obtenerProducto(slug: string): Producto | undefined {
+  return productos.find((p) => p.slug === slug);
+}
+
+/** De la misma categoría y disponibles; primero los del mismo tipo. */
+export function productosRelacionados(producto: Producto, maximo = 4): Producto[] {
+  return productosDeCategoria(producto.categoria.slug)
+    .filter((p) => p.disponible && p.slug !== producto.slug)
+    .sort((a, b) => Number(b.tipo === producto.tipo) - Number(a.tipo === producto.tipo))
+    .slice(0, maximo);
 }

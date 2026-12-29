@@ -40,6 +40,7 @@ src/
     globals.css                colores y fuentes como variables (@theme)
     page.tsx                   inicio TEMPORAL (muestra colores, tipografías y una tarjeta)
     catalogo/[categoria]/      una página por categoría: grilla y filtros
+    producto/[slug]/           una ficha por producto
     nosotros/  contacto/       páginas mínimas
     not-found.tsx              404 en español
     icon.svg                   favicon
@@ -47,17 +48,27 @@ src/
     Encabezado.tsx             arma los enlaces (categorías desde los datos)
     Navegacion.tsx             cliente: menú de escritorio y de celular
     PiePagina.tsx
-    TarjetaProducto.tsx
+    TarjetaProducto.tsx        enlaza a la ficha
+    BotonFlotante.tsx          WhatsApp para dudas (oculto en la ficha)
     catalogo/
       Catalogo.tsx             cliente: conecta filtros y orden con la URL
       VistaCatalogo.tsx        grilla, resumen, orden; también es el fallback estático
       PanelFiltros.tsx         <dialog> de celular y tablet, con borrador
       OpcionesFiltros.tsx      casillas (panel y columna lateral)
-  config/tienda.ts             nombre, WhatsApp, Instagram (provisionales, con TODO)
+    producto/
+      FichaProducto.tsx        cliente: color, talla, foto visible y pedido
+      Galeria.tsx              pista con scroll-snap y miniaturas
+      GrupoOpciones.tsx        botones de opción de color y talla
+      VolverCatalogo.tsx  TablaTallas.tsx
+  config/tienda.ts             nombre, urlSitio, WhatsApp, Instagram (con TODO)
   data/productos.json          fuente única de productos
+  data/guias-tallas.json       guías por categoría (vacío: no hay medidas reales)
   lib/
     productos.ts               tipos, validación y categorías
     catalogo.ts                filtros, orden y URL (lógica pura; no importa el JSON)
+    mensajes.ts                textos que se envían por WhatsApp
+    guias-tallas.ts            tipo y validación de las guías de tallas
+    ultimo-catalogo.ts         última URL y posición del catálogo (sessionStorage)
     formato.ts                 formatearPrecio
 public/fotos/                  fotos de producto (hoy, SVG provisionales)
 ```
@@ -71,8 +82,12 @@ public/fotos/                  fotos de producto (hoy, SVG provisionales)
   falla, `next build` falla.
 - Campos: `slug`, `nombre`, `categoria` (`{ slug, nombre }`), `tipo`,
   `precio` (entero en COP), `tallas`, `colores` (`{ nombre, hex }`), `tela`,
-  `cuidados`, `descripcion`, `fotos` (`{ src, alt }`), `destacado`,
-  `disponible`.
+  `cuidados`, `descripcion`, `fotos` (`{ src, alt, color? }`), `destacado`,
+  `disponible`. Opcional: `tallasAgotadas`.
+- `tallasAgotadas` debe ser parte de `tallas`; si se agotan todas, se usa
+  `disponible: false`. El `color` de una foto debe ser un color del producto.
+- Guía de tallas: `{ "<categoria.slug>": { "columnas": [...], "filas":
+  [{ "talla": "M", "medidas": [...] }] } }`. No inventar medidas.
 - Para agregar una categoría basta con usar un `categoria.slug` nuevo en el
   JSON: aparecen solos su página y su enlace en el menú.
 
@@ -84,10 +99,9 @@ public/fotos/                  fotos de producto (hoy, SVG provisionales)
 | `/catalogo/[categoria]` | Grilla con filtros y orden (fase 2)                 |
 | `/nosotros`             | Página mínima                                       |
 | `/contacto`             | Página mínima con enlace a WhatsApp                 |
-| `/producto/[slug]`      | **Reservada para la fase 3. No existe todavía.**    |
+| `/producto/[slug]`      | Ficha con pedido por WhatsApp (fase 3)              |
 
-Mientras `/producto/[slug]` no exista, `TarjetaProducto` **no enlaza** a esa
-ruta. No dejar enlaces rotos ni anclas temporales: cada enlace interno debe
+No dejar enlaces rotos ni anclas temporales: cada enlace interno debe
 llevar a una página que exista.
 
 ## Catálogo
@@ -97,6 +111,8 @@ llevar a una página que exista.
   se ignoran. Cada cambio es un `router.push`, para que funcione Atrás.
 - Dentro de un filtro los valores se suman; entre filtros se combinan. Un
   filtro con una sola opción no se muestra. Los agotados van al final.
+- Un producto no sale al filtrar por una talla que tiene agotada. Una talla
+  que ningún producto disponible puede vender no aparece en el filtro.
 - El orden de las tallas se deduce del orden en `tallas` de cada producto.
 - `useSearchParams` obliga a un `<Suspense>`: su fallback es `VistaCatalogo`
   sin `onCambiar`, con **todos** los productos y el espacio de los controles
@@ -106,6 +122,21 @@ llevar a una página que exista.
   esa grilla estática hasta que se apliquen (máximo 4 s).
 - Columna lateral desde `lg` (cambios inmediatos); por debajo, panel cuyo
   borrador solo se aplica con "Ver N resultados".
+- Abrir el panel agrega una entrada al historial para que Atrás solo lo
+  cierre. Al aplicar se usa `router.replace` sobre esa entrada; al cerrar de
+  otra forma se retira con `history.back()`.
+
+## Ficha de producto
+
+- Color y talla son obligatorios para pedir. Una opción única viene elegida.
+  Si el producto está agotado, no se eligen y el botón pregunta por la
+  disponibilidad.
+- Sin JavaScript, el enlace de pedido va sin talla ni color.
+- "Volver al catálogo" navega a la última URL del catálogo de esa categoría y
+  restaura la posición; no usa el historial. Sin visita previa, va a la
+  categoría.
+- `data-ficha` activa en `globals.css` el espacio de la barra fija de pedido
+  y oculta el botón flotante.
 
 ## Diseño
 
@@ -141,8 +172,10 @@ llevar a una página que exista.
 - **Al lanzar, quitar el noindex**: `sitioProvisional: false` en
   `src/config/tienda.ts`. Mientras sea `true`, todo el sitio lleva
   `noindex, nofollow`.
-- `src/config/tienda.ts`: número real de WhatsApp (el
-  actual, `570000000000`, es inválido a propósito) y usuario de Instagram
+- `src/config/tienda.ts`: `urlSitio` (hoy `https://DIRECCION-DE-VERCEL`, los
+  enlaces de los mensajes no funcionan), número real de WhatsApp (el actual, `570000000000`, es inválido a propósito) y usuario de Instagram
   (vacío: el enlace no se muestra).
-- Reemplazar las fotos provisionales de `public/fotos/`.
+- Reemplazar las fotos provisionales de `public/fotos/` y las tallas agotadas
+  de ejemplo de `productos.json`.
+- Medidas reales para `src/data/guias-tallas.json`.
 - Texto real de `/nosotros`.

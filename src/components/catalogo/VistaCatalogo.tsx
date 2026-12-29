@@ -28,7 +28,7 @@ type Props = {
    * Sin esta función es la vista estática del HTML exportado: los controles
    * solo reservan su espacio y, si no hay JavaScript, desaparecen.
    */
-  onCambiar?: (estado: EstadoCatalogo) => void;
+  onCambiar?: (estado: EstadoCatalogo, opciones?: { reemplazar: boolean }) => void;
 };
 
 const claseBotonTexto =
@@ -86,7 +86,9 @@ export default function VistaCatalogo({
                 productos={productos}
                 filtros={filtros}
                 seleccion={seleccion}
-                onAplicar={filtrar}
+                onAplicar={(nueva) =>
+                  onCambiar?.({ seleccion: nueva, orden }, { reemplazar: true })
+                }
               />
             </div>
           )}

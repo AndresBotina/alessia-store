@@ -5,7 +5,16 @@ import type { Producto } from "@/lib/productos";
 
 export type ProductoCatalogo = Pick<
   Producto,
-  "slug" | "nombre" | "tipo" | "precio" | "tallas" | "colores" | "fotos" | "destacado" | "disponible"
+  | "slug"
+  | "nombre"
+  | "tipo"
+  | "precio"
+  | "tallas"
+  | "tallasAgotadas"
+  | "colores"
+  | "fotos"
+  | "destacado"
+  | "disponible"
 >;
 
 /** Cada clave es también el nombre del parámetro en la URL. */
@@ -30,6 +39,11 @@ export const ESTADO_INICIAL: EstadoCatalogo = {
   seleccion: SELECCION_VACIA,
   orden: "destacados",
 };
+
+/** Tallas que no están agotadas. */
+export function tallasPedibles(p: Pick<Producto, "tallas" | "tallasAgotadas">): string[] {
+  return p.tallas.filter((t) => !p.tallasAgotadas?.includes(t));
+}
 
 /** "Pantalón largo" → "pantalon-largo" */
 export function aSlug(texto: string): string {
@@ -110,6 +124,9 @@ function crearOpciones(titulo: string, valores: Omit<Opcion, "slug">[]): Opcion[
 
 /** Filtros de una lista de productos. Omite los que tienen una sola opción. */
 export function obtenerFiltros(lista: ProductoCatalogo[]): Filtro[] {
+  // Una talla que no se puede pedir en ningún producto disponible no se ofrece.
+  const pedibles = new Set(lista.filter((p) => p.disponible).flatMap(tallasPedibles));
+
   const filtros: Filtro[] = [
     {
       clave: "tipo",
@@ -119,7 +136,9 @@ export function obtenerFiltros(lista: ProductoCatalogo[]): Filtro[] {
     {
       clave: "talla",
       titulo: "Talla",
-      opciones: crearOpciones("Talla", ordenarTallas(lista).map((nombre) => ({ nombre }))),
+      opciones: crearOpciones("Talla", ordenarTallas(lista).map((nombre) => ({ nombre }))).filter(
+        (o) => pedibles.has(o.nombre),
+      ),
     },
     {
       clave: "color",
@@ -178,7 +197,7 @@ export function filtrarProductos<P extends ProductoCatalogo>(lista: P[], selecci
   return lista.filter(
     (p) =>
       cumple("tipo", [p.tipo]) &&
-      cumple("talla", p.tallas) &&
+      cumple("talla", tallasPedibles(p)) &&
       cumple("color", p.colores.map((c) => c.nombre)),
   );
 }

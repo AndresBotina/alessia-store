@@ -34,8 +34,8 @@ export default async function PaginaCategoria({
 
   // Solo los campos que usa la grilla, para no enviar de más al navegador.
   const productos = productosDeCategoria(datos.slug).map(
-    ({ slug, nombre, tipo, precio, tallas, colores, fotos, destacado, disponible }): ProductoCatalogo => ({
-      slug, nombre, tipo, precio, tallas, colores, fotos, destacado, disponible,
+    ({ slug, nombre, tipo, precio, tallas, tallasAgotadas, colores, fotos, destacado, disponible }): ProductoCatalogo => ({
+      slug, nombre, tipo, precio, tallas, tallasAgotadas, colores, fotos, destacado, disponible,
     }),
   );
   const filtros = obtenerFiltros(productos);
