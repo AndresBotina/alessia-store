@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+/* Paleta de la marca: clases bg-fondo, text-texto, border-borde, etc. */
+@theme {
+  --color-fondo: #faf5ee;
+  --color-superficie: #ffffff;
+  --color-texto: #3b2a22;
+  --color-acento: #a4553a;
+  /* Variante del acento solo para :hover (más contraste, no es color nuevo). */
+  --color-acento-oscuro: #8a4630;
+  /* Solo decorativo (divisores, contornos de tarjetas): 1,23:1 sobre el fondo. */
+  --color-borde: #e8ddd0;
+}
+
+/* Tipografías cargadas con next/font en layout.tsx. */
+@theme inline {
+  --font-titulo: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-cuerpo: var(--font-dm-sans), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: var(--font-cuerpo);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titulo);
+    text-wrap: balance;
+  }
+
+  /* Foco visible en todo elemento enfocable con teclado (acento: 4,92:1). */
+  :focus-visible {
+    outline: 2px solid var(--color-acento);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}

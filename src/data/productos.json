@@ -1,0 +1,161 @@
+[
+  {
+    "slug": "pijama-larga-algodon-rayas",
+    "nombre": "Pijama larga de rayas",
+    "categoria": { "slug": "pijamas", "nombre": "Pijamas" },
+    "tipo": "Pantalón largo",
+    "precio": 89900,
+    "tallas": ["S", "M", "L", "XL"],
+    "colores": [
+      { "nombre": "Azul cielo", "hex": "#B9CCDD" },
+      { "nombre": "Rosa palo", "hex": "#E6C3BE" }
+    ],
+    "tela": "Algodón 100 %",
+    "cuidados": ["Lavar a máquina en agua fría", "No usar blanqueador", "Secar a la sombra"],
+    "descripcion": "Camisa de manga larga con botones y pantalón con resorte en la cintura. Ideal para noches frescas.",
+    "fotos": [
+      { "src": "/fotos/provisional-1.svg", "alt": "Foto provisional de la pijama larga de rayas" }
+    ],
+    "destacado": true,
+    "disponible": true
+  },
+  {
+    "slug": "pijama-corta-short-lino",
+    "nombre": "Pijama corta de short",
+    "categoria": { "slug": "pijamas", "nombre": "Pijamas" },
+    "tipo": "Short",
+    "precio": 69900,
+    "tallas": ["XS", "S", "M", "L"],
+    "colores": [
+      { "nombre": "Arena", "hex": "#D9C7AE" },
+      { "nombre": "Verde salvia", "hex": "#B5C3AE" }
+    ],
+    "tela": "Algodón y lino",
+    "cuidados": ["Lavar a mano o en ciclo delicado", "Planchar a temperatura media"],
+    "descripcion": "Blusa de tiras y short suelto, pensada para clima cálido.",
+    "fotos": [
+      { "src": "/fotos/provisional-2.svg", "alt": "Foto provisional de la pijama corta de short" }
+    ],
+    "destacado": true,
+    "disponible": true
+  },
+  {
+    "slug": "batola-manga-corta",
+    "nombre": "Batola de manga corta",
+    "categoria": { "slug": "pijamas", "nombre": "Pijamas" },
+    "tipo": "Batola",
+    "precio": 74900,
+    "tallas": ["S", "M", "L", "XL"],
+    "colores": [
+      { "nombre": "Lila", "hex": "#CFC2DA" }
+    ],
+    "tela": "Viscosa",
+    "cuidados": ["Lavar a mano en agua fría", "No retorcer", "Secar extendida"],
+    "descripcion": "Batola holgada a la altura de la rodilla, con cuello redondo.",
+    "fotos": [
+      { "src": "/fotos/provisional-3.svg", "alt": "Foto provisional de la batola de manga corta" }
+    ],
+    "destacado": false,
+    "disponible": true
+  },
+  {
+    "slug": "pijama-capri-estampada",
+    "nombre": "Pijama capri estampada",
+    "categoria": { "slug": "pijamas", "nombre": "Pijamas" },
+    "tipo": "Capri",
+    "precio": 79900,
+    "tallas": ["S", "M", "L"],
+    "colores": [
+      { "nombre": "Crudo", "hex": "#EFE6D8" },
+      { "nombre": "Terracota", "hex": "#C98B6F" }
+    ],
+    "tela": "Algodón con elastano",
+    "cuidados": ["Lavar a máquina en agua fría", "Lavar del revés", "No usar secadora"],
+    "descripcion": "Camiseta de manga corta y pantalón a media pierna.",
+    "fotos": [
+      { "src": "/fotos/provisional-4.svg", "alt": "Foto provisional de la pijama capri estampada" }
+    ],
+    "destacado": true,
+    "disponible": true
+  },
+  {
+    "slug": "pijama-larga-franela",
+    "nombre": "Pijama larga de franela",
+    "categoria": { "slug": "pijamas", "nombre": "Pijamas" },
+    "tipo": "Pantalón largo",
+    "precio": 109900,
+    "tallas": ["M", "L", "XL"],
+    "colores": [
+      { "nombre": "Gris jaspeado", "hex": "#C5C2BE" },
+      { "nombre": "Vino", "hex": "#8E4A52" }
+    ],
+    "tela": "Franela de algodón",
+    "cuidados": ["Lavar a máquina en agua fría", "Secar a la sombra", "No planchar sobre estampados"],
+    "descripcion": "Conjunto abrigado de camisa y pantalón, para tierra fría.",
+    "fotos": [
+      { "src": "/fotos/provisional-5.svg", "alt": "Foto provisional de la pijama larga de franela" }
+    ],
+    "destacado": false,
+    "disponible": false
+  },
+  {
+    "slug": "pijama-short-camiseta",
+    "nombre": "Pijama de short y camiseta",
+    "categoria": { "slug": "pijamas", "nombre": "Pijamas" },
+    "tipo": "Short",
+    "precio": 59900,
+    "tallas": ["XS", "S", "M", "L", "XL"],
+    "colores": [
+      { "nombre": "Durazno", "hex": "#F0C9AE" },
+      { "nombre": "Azul marino", "hex": "#3E4A66" }
+    ],
+    "tela": "Algodón 100 %",
+    "cuidados": ["Lavar a máquina en agua fría", "No usar blanqueador"],
+    "descripcion": "Camiseta básica y short con cordón ajustable.",
+    "fotos": [
+      { "src": "/fotos/provisional-6.svg", "alt": "Foto provisional de la pijama de short y camiseta" }
+    ],
+    "destacado": false,
+    "disponible": true
+  },
+  {
+    "slug": "batola-tiras-satin",
+    "nombre": "Batola de tiras en satín",
+    "categoria": { "slug": "pijamas", "nombre": "Pijamas" },
+    "tipo": "Batola",
+    "precio": 84900,
+    "tallas": ["S", "M", "L"],
+    "colores": [
+      { "nombre": "Champaña", "hex": "#E7D5B8" },
+      { "nombre": "Negro", "hex": "#2B2724" }
+    ],
+    "tela": "Satín de poliéster",
+    "cuidados": ["Lavar a mano en agua fría", "Planchar a baja temperatura por el revés"],
+    "descripcion": "Batola de tiras ajustables con caída suave.",
+    "fotos": [
+      { "src": "/fotos/provisional-7.svg", "alt": "Foto provisional de la batola de tiras en satín" }
+    ],
+    "destacado": false,
+    "disponible": true
+  },
+  {
+    "slug": "pijama-pantalon-camisero",
+    "nombre": "Pijama camisera de pantalón",
+    "categoria": { "slug": "pijamas", "nombre": "Pijamas" },
+    "tipo": "Pantalón largo",
+    "precio": 99900,
+    "tallas": ["S", "M", "L", "XL"],
+    "colores": [
+      { "nombre": "Blanco hueso", "hex": "#F3EEE6" },
+      { "nombre": "Verde oliva", "hex": "#7D8466" }
+    ],
+    "tela": "Popelina de algodón",
+    "cuidados": ["Lavar a máquina en agua fría", "Planchar a temperatura media"],
+    "descripcion": "Camisa de cuello solapa con ribete y pantalón recto.",
+    "fotos": [
+      { "src": "/fotos/provisional-8.svg", "alt": "Foto provisional de la pijama camisera de pantalón" }
+    ],
+    "destacado": true,
+    "disponible": true
+  }
+]
