@@ -172,9 +172,10 @@ llevar a una página que exista.
 - **Al lanzar, quitar el noindex**: `sitioProvisional: false` en
   `src/config/tienda.ts`. Mientras sea `true`, todo el sitio lleva
   `noindex, nofollow`.
-- `src/config/tienda.ts`: `urlSitio` (hoy `https://DIRECCION-DE-VERCEL`, los
-  enlaces de los mensajes no funcionan), número real de WhatsApp (el actual, `570000000000`, es inválido a propósito) y usuario de Instagram
-  (vacío: el enlace no se muestra).
+- `src/config/tienda.ts`: cambiar `urlSitio` (hoy
+  `https://alessia-quality.vercel.app`) por el dominio definitivo, número real
+  de WhatsApp (el actual, `570000000000`, es inválido a propósito) y usuario
+  de Instagram (vacío: el enlace no se muestra).
 - Reemplazar las fotos provisionales de `public/fotos/` y las tallas agotadas
   de ejemplo de `productos.json`.
 - Medidas reales para `src/data/guias-tallas.json`.

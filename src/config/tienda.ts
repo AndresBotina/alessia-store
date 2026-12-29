@@ -11,7 +11,7 @@ export const tienda = {
 
   // TODO: cambiar por el dominio definitivo, con https:// y sin "/" al final.
   // Se usa en los enlaces a productos de los mensajes de WhatsApp.
-  urlSitio: "https://DIRECCION-DE-VERCEL",
+  urlSitio: "https://alessia-quality.vercel.app",
 
   whatsapp: {
     // TODO: número real con indicativo de país y sin "+" ni espacios
