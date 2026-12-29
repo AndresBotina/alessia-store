@@ -3,6 +3,7 @@ import { DM_Sans, Fraunces } from "next/font/google";
 import Encabezado from "@/components/Encabezado";
 import PiePagina from "@/components/PiePagina";
 import { tienda } from "@/config/tienda";
+import { CLAVES_FILTRO } from "@/lib/catalogo";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -23,7 +24,13 @@ export const metadata: Metadata = {
     template: `%s | ${tienda.nombre}`,
   },
   description: "Catálogo de pijamas. Haz tu pedido por WhatsApp.",
+  robots: tienda.sitioProvisional ? { index: false, follow: false } : undefined,
 };
+
+// Un enlace con filtros muestra primero el HTML estático, que trae todos los
+// productos. Este script corre antes del primer pintado y marca <html> para
+// que globals.css oculte esa grilla hasta que se apliquen los filtros.
+const marcarUrlConFiltros = `if(/[?&](${[...CLAVES_FILTRO, "orden"].join("|")})=/.test(location.search))document.documentElement.dataset.urlConFiltros=""`;
 
 export const viewport: Viewport = {
   themeColor: "#faf5ee",
@@ -33,9 +40,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es-CO"
+      suppressHydrationWarning // el script de abajo agrega un atributo
       className={`${fraunces.variable} ${dmSans.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
+        <script dangerouslySetInnerHTML={{ __html: marcarUrlConFiltros }} />
         <a
           href="#contenido"
           className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-superficie focus:px-4 focus:py-2 focus:text-texto focus:shadow"

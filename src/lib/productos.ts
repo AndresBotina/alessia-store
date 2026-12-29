@@ -1,4 +1,5 @@
 import datos from "@/data/productos.json";
+import { obtenerFiltros } from "@/lib/catalogo";
 
 export type Categoria = {
   /** Segmento de URL: /catalogo/[slug] */
@@ -71,6 +72,16 @@ function validar(lista: Producto[]): Producto[] {
       if (!HEX.test(c.hex)) throw new Error(`${donde}: color "${c.nombre}" con hex inválido`);
     }
   }
+
+  // Slugs de filtros sin choques y tallas en un orden coherente.
+  for (const [slug, nombre] of nombresCategoria) {
+    try {
+      obtenerFiltros(lista.filter((p) => p.categoria.slug === slug));
+    } catch (error) {
+      const motivo = error instanceof Error ? error.message : String(error);
+      throw new Error(`productos.json (categoría ${nombre}): ${motivo}`);
+    }
+  }
   return lista;
 }
 
@@ -100,21 +111,6 @@ export function obtenerCategoria(slug: string): Categoria | undefined {
 
 export function productosDeCategoria(slug: string): Producto[] {
   return productos.filter((p) => p.categoria.slug === slug);
-}
-
-export function obtenerTipos(lista: Producto[] = productos): string[] {
-  return unicos(lista.map((p) => p.tipo));
-}
-
-export function obtenerTallas(lista: Producto[] = productos): string[] {
-  return unicos(lista.flatMap((p) => p.tallas));
-}
-
-export function obtenerColores(lista: Producto[] = productos): Color[] {
-  return unicos(
-    lista.flatMap((p) => p.colores),
-    (c) => c.nombre.toLowerCase(),
-  );
 }
 
 export function productosDestacados(): Producto[] {

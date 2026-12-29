@@ -23,6 +23,15 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  /* El panel de filtros abierto no deja desplazar la página de atrás. */
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
   body {
     background-color: var(--color-fondo);
     color: var(--color-texto);
@@ -49,5 +58,18 @@
       transition-duration: 0.01ms !important;
       animation-duration: 0.01ms !important;
     }
+  }
+}
+
+/* Enlace con filtros: oculta la grilla estática mientras carga React (ver el
+   script de layout.tsx). Si React no llega a cargar, reaparece a los 4 s. */
+html[data-url-con-filtros] [data-vista-estatica] {
+  visibility: hidden;
+  animation: mostrar-vista-estatica 1ms 4s forwards;
+}
+
+@keyframes mostrar-vista-estatica {
+  to {
+    visibility: visible;
   }
 }

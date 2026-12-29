@@ -39,7 +39,7 @@ src/
     layout.tsx                 fuentes (next/font), Encabezado, PiePagina, enlace "Saltar al contenido"
     globals.css                colores y fuentes como variables (@theme)
     page.tsx                   inicio TEMPORAL (muestra colores, tipografías y una tarjeta)
-    catalogo/[categoria]/      una página por categoría de productos.json
+    catalogo/[categoria]/      una página por categoría: grilla y filtros
     nosotros/  contacto/       páginas mínimas
     not-found.tsx              404 en español
     icon.svg                   favicon
@@ -48,10 +48,16 @@ src/
     Navegacion.tsx             cliente: menú de escritorio y de celular
     PiePagina.tsx
     TarjetaProducto.tsx
+    catalogo/
+      Catalogo.tsx             cliente: conecta filtros y orden con la URL
+      VistaCatalogo.tsx        grilla, resumen, orden; también es el fallback estático
+      PanelFiltros.tsx         <dialog> de celular y tablet, con borrador
+      OpcionesFiltros.tsx      casillas (panel y columna lateral)
   config/tienda.ts             nombre, WhatsApp, Instagram (provisionales, con TODO)
   data/productos.json          fuente única de productos
   lib/
-    productos.ts               tipos, validación y valores derivados (categorías, tipos, tallas, colores)
+    productos.ts               tipos, validación y categorías
+    catalogo.ts                filtros, orden y URL (lógica pura; no importa el JSON)
     formato.ts                 formatearPrecio
 public/fotos/                  fotos de producto (hoy, SVG provisionales)
 ```
@@ -60,8 +66,9 @@ public/fotos/                  fotos de producto (hoy, SVG provisionales)
 
 - `src/data/productos.json` es la única fuente. El tipo `Producto` está en
   `src/lib/productos.ts`, que además valida los datos al compilar (slugs
-  únicos, precio entero, hex válido, `alt` en cada foto): si algo falla,
-  `next build` falla.
+  únicos, precio entero, hex válido, `alt` en cada foto, valores de filtro
+  sin slugs repetidos, tallas en un orden coherente entre productos): si algo
+  falla, `next build` falla.
 - Campos: `slug`, `nombre`, `categoria` (`{ slug, nombre }`), `tipo`,
   `precio` (entero en COP), `tallas`, `colores` (`{ nombre, hex }`), `tela`,
   `cuidados`, `descripcion`, `fotos` (`{ src, alt }`), `destacado`,
@@ -74,7 +81,7 @@ public/fotos/                  fotos de producto (hoy, SVG provisionales)
 | Ruta                    | Estado                                              |
 | ----------------------- | --------------------------------------------------- |
 | `/`                     | Inicio temporal (fase 1)                            |
-| `/catalogo/[categoria]` | Página mínima; grilla y filtros en **fase 2**       |
+| `/catalogo/[categoria]` | Grilla con filtros y orden (fase 2)                 |
 | `/nosotros`             | Página mínima                                       |
 | `/contacto`             | Página mínima con enlace a WhatsApp                 |
 | `/producto/[slug]`      | **Reservada para la fase 3. No existe todavía.**    |
@@ -82,6 +89,23 @@ public/fotos/                  fotos de producto (hoy, SVG provisionales)
 Mientras `/producto/[slug]` no exista, `TarjetaProducto` **no enlaza** a esa
 ruta. No dejar enlaces rotos ni anclas temporales: cada enlace interno debe
 llevar a una página que exista.
+
+## Catálogo
+
+- La URL es la única fuente de filtros y orden:
+  `?tipo=short&talla=s,m&color=lila&orden=precio-asc`. Los valores inválidos
+  se ignoran. Cada cambio es un `router.push`, para que funcione Atrás.
+- Dentro de un filtro los valores se suman; entre filtros se combinan. Un
+  filtro con una sola opción no se muestra. Los agotados van al final.
+- El orden de las tallas se deduce del orden en `tallas` de cada producto.
+- `useSearchParams` obliga a un `<Suspense>`: su fallback es `VistaCatalogo`
+  sin `onCambiar`, con **todos** los productos y el espacio de los controles
+  reservado (oculto sin JavaScript con `noscript:`). Si cambia la vista,
+  comprobar que la carga siga sin saltos.
+- Si la URL trae filtros, un script de `layout.tsx` y `globals.css` ocultan
+  esa grilla estática hasta que se apliquen (máximo 4 s).
+- Columna lateral desde `lg` (cambios inmediatos); por debajo, panel cuyo
+  borrador solo se aplica con "Ver N resultados".
 
 ## Diseño
 
@@ -104,7 +128,7 @@ llevar a una página que exista.
 - Precios siempre con `formatearPrecio`: `79900` → `"$79.900"`, sin espacio
   después del signo (no usar `style: "currency"`, que mete un U+00A0).
 - Categorías, tipos, tallas, colores y filtros salen de los datos (funciones
-  de `src/lib/productos.ts`), **nunca** listas fijas en el código.
+  de `src/lib/productos.ts` y `src/lib/catalogo.ts`), **nunca** listas fijas en el código.
 - Accesibilidad: contraste AA, todo operable con teclado y foco visible,
   `alt` descriptivo en cada foto, `aria-current` en el enlace activo.
 - Sin emojis en la interfaz. Sin librerías innecesarias.
@@ -114,6 +138,9 @@ llevar a una página que exista.
 
 ## Pendientes (TODO)
 
+- **Al lanzar, quitar el noindex**: `sitioProvisional: false` en
+  `src/config/tienda.ts`. Mientras sea `true`, todo el sitio lleva
+  `noindex, nofollow`.
 - `src/config/tienda.ts`: nombre definitivo, número real de WhatsApp (el
   actual, `570000000000`, es inválido a propósito) y usuario de Instagram
   (vacío: el enlace no se muestra).

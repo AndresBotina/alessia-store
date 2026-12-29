@@ -1,26 +1,37 @@
 import Image from "next/image";
 import { formatearPrecio } from "@/lib/formato";
-import type { Producto } from "@/lib/productos";
+import type { ProductoCatalogo } from "@/lib/catalogo";
 
 type Props = {
-  producto: Producto;
+  producto: ProductoCatalogo;
   /** Nivel del título según la página donde se use. */
   nivelTitulo?: "h2" | "h3";
+  /** Para las primeras tarjetas, que se ven sin desplazarse. */
+  cargaInmediata?: boolean;
 };
 
+const MAX_COLORES = 4;
+
 // Fase 3: esta tarjeta enlazará a /producto/[slug]. Por ahora no enlaza.
-export default function TarjetaProducto({ producto, nivelTitulo = "h3" }: Props) {
+export default function TarjetaProducto({
+  producto,
+  nivelTitulo = "h3",
+  cargaInmediata = false,
+}: Props) {
   const Titulo = nivelTitulo;
   const foto = producto.fotos[0];
+  const visibles = producto.colores.slice(0, MAX_COLORES);
+  const restantes = producto.colores.slice(MAX_COLORES);
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-lg border border-borde bg-superficie">
+    <article className="flex h-full flex-col overflow-hidden rounded-lg border border-borde bg-superficie">
       <div className="relative aspect-[4/5] bg-fondo">
         <Image
           src={foto.src}
           alt={foto.alt}
           fill
-          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+          loading={cargaInmediata ? "eager" : "lazy"}
+          sizes="(min-width: 768px) 33vw, 50vw"
           className="object-cover"
         />
         {!producto.disponible && (
@@ -30,32 +41,29 @@ export default function TarjetaProducto({ producto, nivelTitulo = "h3" }: Props)
         )}
       </div>
 
-      <div className="flex flex-1 flex-col gap-2 p-4">
-        <p className="text-sm">{producto.tipo}</p>
-        <Titulo className="text-lg leading-snug font-semibold">{producto.nombre}</Titulo>
-        <p className="text-lg font-semibold text-acento">
+      <div className="flex flex-1 flex-col gap-1.5 p-3 sm:p-4">
+        <Titulo className="leading-snug font-semibold sm:text-lg">{producto.nombre}</Titulo>
+        <p className="font-semibold text-acento sm:text-lg">
           {formatearPrecio(producto.precio)}
         </p>
-
-        <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-2 pt-2 text-sm">
-          <ul className="flex items-center gap-1.5" aria-label="Colores disponibles">
-            {producto.colores.map((c) => (
-              <li key={c.nombre} className="flex">
-                <span
-                  aria-hidden="true"
-                  title={c.nombre}
-                  className="h-5 w-5 rounded-full ring-1 ring-texto/30"
-                  style={{ backgroundColor: c.hex }}
-                />
-                <span className="sr-only">{c.nombre}</span>
-              </li>
-            ))}
-          </ul>
-          <p>
-            <span className="sr-only">Tallas: </span>
-            {producto.tallas.join(" · ")}
-          </p>
-        </div>
+        <ul className="mt-auto flex items-center gap-1.5 pt-1.5" aria-label="Colores">
+          {visibles.map((c) => (
+            <li key={c.nombre} className="flex">
+              <span
+                aria-hidden="true"
+                className="h-5 w-5 rounded-full ring-1 ring-texto/30"
+                style={{ backgroundColor: c.hex }}
+              />
+              <span className="sr-only">{c.nombre}</span>
+            </li>
+          ))}
+          {restantes.length > 0 && (
+            <li className="text-sm">
+              <span aria-hidden="true">+{restantes.length}</span>
+              <span className="sr-only">{restantes.map((c) => c.nombre).join(", ")}</span>
+            </li>
+          )}
+        </ul>
       </div>
     </article>
   );
