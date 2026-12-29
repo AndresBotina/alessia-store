@@ -141,7 +141,7 @@ llevar a una página que exista.
 - **Al lanzar, quitar el noindex**: `sitioProvisional: false` en
   `src/config/tienda.ts`. Mientras sea `true`, todo el sitio lleva
   `noindex, nofollow`.
-- `src/config/tienda.ts`: nombre definitivo, número real de WhatsApp (el
+- `src/config/tienda.ts`: número real de WhatsApp (el
   actual, `570000000000`, es inválido a propósito) y usuario de Instagram
   (vacío: el enlace no se muestra).
 - Reemplazar las fotos provisionales de `public/fotos/`.

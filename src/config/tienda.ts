@@ -1,12 +1,12 @@
 /**
- * Datos del negocio. Todos son provisionales: reemplázalos antes de publicar.
+ * Datos del negocio. Los marcados con TODO son provisionales: reemplázalos
+ * antes de publicar.
  */
 export const tienda = {
   // TODO: pasar a false al lanzar, cuando no queden datos provisionales.
   // Mientras sea true, todo el sitio lleva noindex.
   sitioProvisional: true,
 
-  // TODO: confirmar el nombre comercial definitivo.
   nombre: "Alessia",
 
   whatsapp: {
