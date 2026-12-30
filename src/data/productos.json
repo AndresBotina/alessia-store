@@ -69,6 +69,29 @@
     "disponible": true
   },
   {
+    "slug": "batola-winnie-pooh",
+    "nombre": "Batola Winnie Pooh",
+    "categoria": { "slug": "pijamas", "nombre": "Pijamas" },
+    "tipo": "Batola",
+    "precio": 35000,
+    "tallas": ["L-XL"],
+    "colores": [
+      {
+        "nombre": "Amarillo pastel",
+        "tonos": [{ "hex": "#F8E9A6", "filtro": "Amarillo" }]
+      }
+    ],
+    "tela": "Piel de durazno",
+    "cuidados": [],
+    "descripcion": "Batola de tiras en piel de durazno, amarillo pastel, con estampado de Winnie Pooh y tarros de miel. Lleva un moño blanco satinado en el escote.",
+    "fotos": [
+      { "src": "/fotos/batola-winnie-pooh-1-frente.webp", "alt": "Batola de tiras amarillo pastel extendida, con estampado de Winnie Pooh y tarros de miel y moño blanco en el escote" },
+      { "src": "/fotos/batola-winnie-pooh-2-detalle.webp", "alt": "Detalle del escote con moño blanco satinado y del estampado de Winnie Pooh, con la batola doblada" },
+      { "src": "/fotos/batola-winnie-pooh-3-doblada.webp", "alt": "Batola amarillo pastel de Winnie Pooh con un lado doblado hacia el centro" }
+    ],
+    "disponible": true
+  },
+  {
     "slug": "pijama-nubes",
     "nombre": "Pijama Nubes",
     "categoria": { "slug": "pijamas", "nombre": "Pijamas" },
