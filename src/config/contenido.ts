@@ -16,8 +16,16 @@ type Contenido = {
   };
   tipos: { titulo: string; tituloCategorias: string };
   destacadas: { titulo: string; verTodas: string };
-  compra: { titulo: string; envios: string; cambios: string; mediosDePago: string };
+  compra: {
+    titulo: string;
+    envios: string;
+    cambios: string;
+    mediosDePago: string;
+    /** Frases cortas que salen en la ficha, debajo del botón de pedido */
+    resumen: string[];
+  };
   cierre: { titulo: string; frase: string; boton: string };
+  /** `invitacion` es el párrafo final y enlaza a WhatsApp */
   nosotros: { parrafos: string[]; invitacion: string; foto: Foto | null };
   contacto: { frase: string; boton: string };
 };
@@ -47,12 +55,16 @@ export const contenido: Contenido = {
 
   compra: {
     titulo: "Antes de comprar",
-    // TODO: a dónde se envía, cuánto cuesta y cuánto tarda.
-    envios: "",
-    // TODO: condiciones y plazo para cambios.
-    cambios: "",
-    // TODO: medios de pago que se aceptan.
-    mediosDePago: "",
+    envios:
+      "Enviamos a toda Colombia. Medellín y Mocoa: 1 día aproximadamente. Resto del país: de 3 a 5 días. El valor del envío te lo confirmamos por WhatsApp.",
+    cambios:
+      "¿No te quedó la talla? Escríbenos dentro de los 3 días siguientes a recibirla. La prenda debe estar sin uso, limpia y con etiquetas. El cambio depende de la disponibilidad y el envío va por tu cuenta. Si llega con un defecto, lo solucionamos sin costo para ti.",
+    mediosDePago: "Nequi, llave, transferencia, efectivo y contraentrega en todo el país.",
+    resumen: [
+      "Envíos a toda Colombia.",
+      "Cambios de talla: escríbenos dentro de los 3 días siguientes a recibirla.",
+      "Contraentrega en todo el país.",
+    ],
   },
 
   cierre: {
@@ -62,11 +74,12 @@ export const contenido: Contenido = {
   },
 
   nosotros: {
-    // TODO: reemplazar por la historia real de la marca. Un texto por párrafo.
+    // Un texto por párrafo.
     parrafos: [
-      "Alessia es una tienda colombiana de pijamas y prendas cómodas. Aquí puedes ver cada modelo con sus tallas, colores y tela, y hacer tu pedido por WhatsApp.",
+      "Alessia es una tienda colombiana de prendas lindas, cómodas y a buen precio. Escogemos cada pijama pensando en esos ratos que son solo tuyos: dormir rico, descansar el domingo o quedarte en casa sintiéndote bonita.",
+      "Nos encantan los moños, los encajes y las telas suaves, y queremos que encuentres algo que te den ganas de estrenar esta misma noche.",
     ],
-    invitacion: "¿Quieres saber algo más? Escríbenos.",
+    invitacion: "¿Te gustó alguna? Escríbenos por WhatsApp y te ayudamos a elegir.",
     // TODO: foto real. Con null no se muestra ninguna.
     foto: null,
   },

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { contenido } from "@/config/contenido";
+import { enlaceWhatsApp } from "@/config/tienda";
 import "@/lib/inicio"; // valida contenido.ts al compilar
+import { MENSAJE_DUDAS } from "@/lib/mensajes";
 
 export const metadata: Metadata = { title: "Nosotros" };
 
@@ -23,12 +24,15 @@ export default function Nosotros() {
             </p>
           ))}
         {invitacion && (
-          <Link
-            href="/contacto"
-            className="mt-4 inline-flex min-h-11 items-center font-medium underline underline-offset-4 hover:text-acento-oscuro"
+          <a
+            href={enlaceWhatsApp(MENSAJE_DUDAS)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-block max-w-prose py-2 font-medium underline underline-offset-4 hover:text-acento-oscuro"
           >
             {invitacion}
-          </Link>
+            <span className="sr-only"> (abre en una pestaña nueva)</span>
+          </a>
         )}
       </div>
       {foto && (

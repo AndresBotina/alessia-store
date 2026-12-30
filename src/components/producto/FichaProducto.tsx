@@ -15,13 +15,15 @@ type Props = {
     "slug" | "nombre" | "precio" | "tallas" | "tallasAgotadas" | "colores" | "fotos" | "disponible"
   >;
   guiaTallas?: ReactNode;
+  /** Envíos, cambios y contraentrega en frases cortas */
+  resumenCompra: string[];
   /** Descripción, tela y cuidados. */
   children: ReactNode;
 };
 
 const unica = (valores: string[]) => (valores.length === 1 ? valores[0] : undefined);
 
-export default function FichaProducto({ producto, guiaTallas, children }: Props) {
+export default function FichaProducto({ producto, guiaTallas, resumenCompra, children }: Props) {
   const { tallas, tallasAgotadas = [], colores, fotos, disponible } = producto;
 
   const [talla, setTalla] = useState(unica(tallasPedibles(producto)));
@@ -134,6 +136,14 @@ export default function FichaProducto({ producto, guiaTallas, children }: Props)
             </span>
           </a>
         </div>
+
+        {resumenCompra.length > 0 && (
+          <ul aria-label="Envíos, cambios y pago" className="flex flex-col gap-1 text-sm">
+            {resumenCompra.map((frase) => (
+              <li key={frase}>{frase}</li>
+            ))}
+          </ul>
+        )}
 
         {children}
       </div>

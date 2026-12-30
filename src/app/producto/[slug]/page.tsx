@@ -4,6 +4,7 @@ import FichaProducto from "@/components/producto/FichaProducto";
 import TablaTallas from "@/components/producto/TablaTallas";
 import VolverCatalogo from "@/components/producto/VolverCatalogo";
 import TarjetaProducto from "@/components/TarjetaProducto";
+import { contenido } from "@/config/contenido";
 import { obtenerGuiaTallas } from "@/lib/guias-tallas";
 import { obtenerProducto, productos, productosRelacionados } from "@/lib/productos";
 
@@ -36,6 +37,7 @@ export default async function PaginaProducto({ params }: PageProps<"/producto/[s
       <FichaProducto
         key={slug}
         producto={{ slug, nombre, precio, tallas, tallasAgotadas, colores, fotos, disponible }}
+        resumenCompra={contenido.compra.resumen}
         guiaTallas={guia && <TablaTallas guia={guia} />}
       >
         <section aria-labelledby="titulo-descripcion">

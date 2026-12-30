@@ -171,6 +171,8 @@ llevar a una página que exista.
 - "Volver al catálogo" navega a la última URL del catálogo de esa categoría y
   restaura la posición; no usa el historial. Sin visita previa, va a la
   categoría.
+- Debajo del botón de pedido sale `compra.resumen` de `contenido.ts`. Si
+  cambian los envíos, los cambios o la contraentrega, actualizar también ahí.
 - "También te puede gustar" completa con otras categorías si la del producto
   tiene menos de 2 disponibles.
 - `data-ficha` activa en `globals.css` el espacio de la barra fija de pedido
@@ -219,5 +221,4 @@ llevar a una página que exista.
   usuario de Instagram (vacío: el enlace no se muestra).
 - Medidas reales para `src/data/guias-tallas.json`.
 - `src/config/tienda.ts`: ciudad y horario.
-- `src/config/contenido.ts`: envíos, cambios, medios de pago, y
-  texto y foto de Nosotros (hoy sin foto).
+- `src/config/contenido.ts`: foto de Nosotros (hoy sin foto).
