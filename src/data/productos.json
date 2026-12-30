@@ -1,169 +1,229 @@
 [
   {
-    "slug": "pijama-larga-algodon-rayas",
-    "nombre": "Pijama larga de rayas",
+    "slug": "pijama-velvetin-crema-con-encaje",
+    "nombre": "Pijama Velvetín Crema con Encaje",
     "categoria": { "slug": "pijamas", "nombre": "Pijamas" },
     "tipo": "Pantalón largo",
-    "precio": 89900,
-    "tallas": ["S", "M", "L", "XL"],
+    "precio": 64000,
+    "tallas": ["L-XL"],
     "colores": [
-      { "nombre": "Azul cielo", "hex": "#B9CCDD" },
-      { "nombre": "Rosa palo", "hex": "#E6C3BE" }
+      {
+        "nombre": "Blanco crema",
+        "tonos": [{ "hex": "#F0EBDD", "filtro": "Blanco" }]
+      }
     ],
-    "tela": "Algodón 100 %",
-    "cuidados": ["Lavar a máquina en agua fría", "No usar blanqueador", "Secar a la sombra"],
-    "descripcion": "Camisa de manga larga con botones y pantalón con resorte en la cintura. Ideal para noches frescas.",
+    "tela": "Velvetín",
+    "cuidados": [],
+    "descripcion": "Conjunto de blusa de tiras y pantalón largo en velvetín, en un tono blanco crema suave. La blusa lleva encaje y un moño satinado en el escote, y el pantalón tiene resorte en la cintura.",
     "fotos": [
-      { "src": "/fotos/provisional-1-azul-cielo-frente.svg", "alt": "Pijama larga de rayas en color azul cielo, vista de frente (foto provisional)", "color": "Azul cielo" },
-      { "src": "/fotos/provisional-1-azul-cielo-detalle.svg", "alt": "Pijama larga de rayas en color azul cielo, detalle de la tela (foto provisional)", "color": "Azul cielo" },
-      { "src": "/fotos/provisional-1-rosa-palo-frente.svg", "alt": "Pijama larga de rayas en color rosa palo, vista de frente (foto provisional)", "color": "Rosa palo" },
-      { "src": "/fotos/provisional-1-rosa-palo-detalle.svg", "alt": "Pijama larga de rayas en color rosa palo, detalle de la tela (foto provisional)", "color": "Rosa palo" }
+      { "src": "/fotos/pijama-velvetin-crema-con-encaje-1-frente.webp", "alt": "Pijama de velvetín blanco crema extendida: pantalón largo y blusa de tiras con encaje y moño blanco en el escote" },
+      { "src": "/fotos/pijama-velvetin-crema-con-encaje-2-espalda.webp", "alt": "Espalda de la blusa de tiras de velvetín blanco crema, sobre el pantalón doblado" },
+      { "src": "/fotos/pijama-velvetin-crema-con-encaje-3-doblada.webp", "alt": "Pijama de velvetín blanco crema doblada: pantalón con resorte y blusa con encaje y moño blanco" }
     ],
-    "destacado": true,
+    "destacado": 8,
     "disponible": true
   },
   {
-    "slug": "pijama-corta-short-lino",
-    "nombre": "Pijama corta de short",
+    "slug": "pijama-ositos",
+    "nombre": "Pijama Ositos",
+    "categoria": { "slug": "pijamas", "nombre": "Pijamas" },
+    "tipo": "Pantalón largo",
+    "precio": 44000,
+    "tallas": ["S-M"],
+    "colores": [
+      {
+        "nombre": "Rosado y café",
+        "tonos": [{ "hex": "#F4B6C6", "filtro": "Rosado" }, { "hex": "#A8814F", "filtro": "Café" }]
+      }
+    ],
+    "tela": "Algodón piel de durazno",
+    "cuidados": [],
+    "descripcion": "Conjunto de blusa café de tiras con moño rosado y pantalón largo rosado, estampado con ositos, moños y corazones de animal print. El pantalón tiene resorte en la cintura.",
+    "fotos": [
+      { "src": "/fotos/pijama-ositos-1-frente.webp", "alt": "Blusa café de tiras con moño rosado sobre el pantalón rosado con estampado de ositos, doblado" },
+      { "src": "/fotos/pijama-ositos-2-espalda.webp", "alt": "Pantalón largo rosado con ositos, moños y corazones, extendido, con la espalda de la blusa café encima" }
+    ],
+    "destacado": 5,
+    "disponible": true
+  },
+  {
+    "slug": "pijama-mantequilla-con-monos",
+    "nombre": "Pijama Mantequilla con Moños",
     "categoria": { "slug": "pijamas", "nombre": "Pijamas" },
     "tipo": "Short",
-    "precio": 69900,
-    "tallas": ["XS", "S", "M", "L"],
-    "tallasAgotadas": ["XS"],
+    "precio": 49000,
+    "tallas": ["S-M"],
     "colores": [
-      { "nombre": "Arena", "hex": "#D9C7AE" },
-      { "nombre": "Verde salvia", "hex": "#B5C3AE" }
+      {
+        "nombre": "Amarillo mantequilla",
+        "tonos": [{ "hex": "#F3E6B8", "filtro": "Amarillo" }]
+      }
     ],
-    "tela": "Algodón y lino",
-    "cuidados": ["Lavar a mano o en ciclo delicado", "Planchar a temperatura media"],
-    "descripcion": "Blusa de tiras y short suelto, pensada para clima cálido.",
+    "tela": "Rib angelita",
+    "cuidados": [],
+    "descripcion": "Conjunto de buso manga larga y short en rib angelita, de tacto suave. El buso lleva cuello en encaje rosado y moños al frente, y los bordes ondulados en rosado combinan con el short. El short tiene resorte en la cintura.",
     "fotos": [
-      { "src": "/fotos/provisional-2-arena-frente.svg", "alt": "Pijama corta de short en color arena, vista de frente (foto provisional)", "color": "Arena" },
-      { "src": "/fotos/provisional-2-arena-detalle.svg", "alt": "Pijama corta de short en color arena, detalle de la tela (foto provisional)", "color": "Arena" },
-      { "src": "/fotos/provisional-2-verde-salvia-frente.svg", "alt": "Pijama corta de short en color verde salvia, vista de frente (foto provisional)", "color": "Verde salvia" },
-      { "src": "/fotos/provisional-2-verde-salvia-detalle.svg", "alt": "Pijama corta de short en color verde salvia, detalle de la tela (foto provisional)", "color": "Verde salvia" }
+      { "src": "/fotos/pijama-mantequilla-con-monos-1-frente.webp", "alt": "Buso manga larga amarillo mantequilla con encaje y moños rosados al frente, junto al short de bordes rosados" }
     ],
-    "destacado": true,
+    "destacado": 1,
     "disponible": true
   },
   {
-    "slug": "batola-manga-corta",
-    "nombre": "Batola de manga corta",
-    "categoria": { "slug": "pijamas", "nombre": "Pijamas" },
-    "tipo": "Batola",
-    "precio": 74900,
-    "tallas": ["S", "M", "L", "XL"],
-    "tallasAgotadas": ["S", "XL"],
-    "colores": [
-      { "nombre": "Lila", "hex": "#CFC2DA" }
-    ],
-    "tela": "Viscosa",
-    "cuidados": ["Lavar a mano en agua fría", "No retorcer", "Secar extendida"],
-    "descripcion": "Batola holgada a la altura de la rodilla, con cuello redondo.",
-    "fotos": [
-      { "src": "/fotos/provisional-3.svg", "alt": "Foto provisional de la batola de manga corta" }
-    ],
-    "destacado": false,
-    "disponible": true
-  },
-  {
-    "slug": "pijama-capri-estampada",
-    "nombre": "Pijama capri estampada",
-    "categoria": { "slug": "pijamas", "nombre": "Pijamas" },
-    "tipo": "Capri",
-    "precio": 79900,
-    "tallas": ["S", "M", "L"],
-    "colores": [
-      { "nombre": "Crudo", "hex": "#EFE6D8" },
-      { "nombre": "Terracota", "hex": "#C98B6F" }
-    ],
-    "tela": "Algodón con elastano",
-    "cuidados": ["Lavar a máquina en agua fría", "Lavar del revés", "No usar secadora"],
-    "descripcion": "Camiseta de manga corta y pantalón a media pierna.",
-    "fotos": [
-      { "src": "/fotos/provisional-4.svg", "alt": "Foto provisional de la pijama capri estampada" }
-    ],
-    "destacado": true,
-    "disponible": true
-  },
-  {
-    "slug": "pijama-larga-franela",
-    "nombre": "Pijama larga de franela",
+    "slug": "pijama-nubes",
+    "nombre": "Pijama Nubes",
     "categoria": { "slug": "pijamas", "nombre": "Pijamas" },
     "tipo": "Pantalón largo",
-    "precio": 109900,
-    "tallas": ["M", "L", "XL"],
+    "precio": 44000,
+    "tallas": ["S-M"],
     "colores": [
-      { "nombre": "Gris jaspeado", "hex": "#C5C2BE" },
-      { "nombre": "Vino", "hex": "#8E4A52" }
+      {
+        "nombre": "Lila y negro",
+        "tonos": [{ "hex": "#B9A2E0", "filtro": "Lila" }, { "hex": "#1C1B1D", "filtro": "Negro" }]
+      }
     ],
-    "tela": "Franela de algodón",
-    "cuidados": ["Lavar a máquina en agua fría", "Secar a la sombra", "No planchar sobre estampados"],
-    "descripcion": "Conjunto abrigado de camisa y pantalón, para tierra fría.",
+    "tela": "Piel de durazno",
+    "cuidados": [],
+    "descripcion": "Conjunto de blusa negra de tiras con moño lila y pantalón largo lila, estampado con nubes dormidas y estrellas. El pantalón tiene resorte en la cintura.",
     "fotos": [
-      { "src": "/fotos/provisional-5.svg", "alt": "Foto provisional de la pijama larga de franela" }
+      { "src": "/fotos/pijama-nubes-1-frente.webp", "alt": "Blusa negra de tiras con moño lila junto al pantalón largo lila con estampado de nubes dormidas y estrellas" },
+      { "src": "/fotos/pijama-nubes-2-doblada.webp", "alt": "Blusa negra de tiras con moño lila extendida y pantalón lila de nubes doblado encima" }
     ],
-    "destacado": false,
-    "disponible": false
+    "destacado": 2,
+    "disponible": true
   },
   {
-    "slug": "pijama-short-camiseta",
-    "nombre": "Pijama de short y camiseta",
+    "slug": "pijama-crema-con-monos-cafe",
+    "nombre": "Pijama Crema con Moños Café",
     "categoria": { "slug": "pijamas", "nombre": "Pijamas" },
     "tipo": "Short",
-    "precio": 59900,
-    "tallas": ["XS", "S", "M", "L", "XL"],
+    "precio": 49000,
+    "tallas": ["S-M"],
     "colores": [
-      { "nombre": "Durazno", "hex": "#F0C9AE" },
-      { "nombre": "Azul marino", "hex": "#3E4A66" }
+      {
+        "nombre": "Crema y café",
+        "tonos": [{ "hex": "#F1EADB", "filtro": "Blanco" }, { "hex": "#4A2618", "filtro": "Café" }]
+      }
     ],
-    "tela": "Algodón 100 %",
-    "cuidados": ["Lavar a máquina en agua fría", "No usar blanqueador"],
-    "descripcion": "Camiseta básica y short con cordón ajustable.",
+    "tela": "Rib de algodón",
+    "cuidados": [],
+    "descripcion": "Conjunto de buso manga larga y short en rib de algodón, de tacto suave. El buso lleva cuello en encaje café y moños satinados al frente, y el short tiene resorte en la cintura y bordes en café.",
     "fotos": [
-      { "src": "/fotos/provisional-6.svg", "alt": "Foto provisional de la pijama de short y camiseta" }
+      { "src": "/fotos/pijama-crema-con-monos-cafe-1-frente.webp", "alt": "Buso crema doblado, con cuello de encaje y moños café al frente, junto al short crema de bordes café" }
     ],
-    "destacado": false,
     "disponible": true
   },
   {
-    "slug": "batola-tiras-satin",
-    "nombre": "Batola de tiras en satín",
+    "slug": "pijama-satin-negra-con-encaje",
+    "nombre": "Pijama Satín Negra con Encaje",
     "categoria": { "slug": "pijamas", "nombre": "Pijamas" },
-    "tipo": "Batola",
-    "precio": 84900,
-    "tallas": ["S", "M", "L"],
+    "tipo": "Short",
+    "precio": 49000,
+    "tallas": ["M"],
     "colores": [
-      { "nombre": "Champaña", "hex": "#E7D5B8" },
-      { "nombre": "Negro", "hex": "#2B2724" }
+      {
+        "nombre": "Negro",
+        "tonos": [{ "hex": "#1C1B1D", "filtro": "Negro" }]
+      }
     ],
-    "tela": "Satín de poliéster",
-    "cuidados": ["Lavar a mano en agua fría", "Planchar a baja temperatura por el revés"],
-    "descripcion": "Batola de tiras ajustables con caída suave.",
+    "tela": "Satín",
+    "cuidados": [],
+    "descripcion": "Conjunto de blusa de tiras ajustables y short en satín negro. La blusa lleva un moño satinado en el escote, y ambas piezas terminan en encaje. El short tiene resorte en la cintura.",
     "fotos": [
-      { "src": "/fotos/provisional-7.svg", "alt": "Foto provisional de la batola de tiras en satín" }
+      { "src": "/fotos/pijama-satin-negra-con-encaje-1-frente.webp", "alt": "Blusa de tiras y short de satín negro con borde de encaje; la blusa tiene un moño en el escote" },
+      { "src": "/fotos/pijama-satin-negra-con-encaje-2-espalda.webp", "alt": "Espalda de la blusa de satín negro, con resorte y tiras ajustables, y el short encima" },
+      { "src": "/fotos/pijama-satin-negra-con-encaje-3-pareja.webp", "alt": "Dos pijamas de blusa de tiras y short, una rosa y una negra. Satín negra y satín rosa, se venden por separado", "leyenda": "Satín negra y satín rosa, se venden por separado" }
     ],
-    "destacado": false,
+    "destacado": 4,
     "disponible": true
   },
   {
-    "slug": "pijama-pantalon-camisero",
-    "nombre": "Pijama camisera de pantalón",
+    "slug": "pijama-corazones",
+    "nombre": "Pijama Corazones",
     "categoria": { "slug": "pijamas", "nombre": "Pijamas" },
     "tipo": "Pantalón largo",
-    "precio": 99900,
-    "tallas": ["S", "M", "L", "XL"],
+    "precio": 44000,
+    "tallas": ["S-M"],
     "colores": [
-      { "nombre": "Blanco hueso", "hex": "#F3EEE6" },
-      { "nombre": "Verde oliva", "hex": "#7D8466" }
+      {
+        "nombre": "Rojo y blanco",
+        "tonos": [{ "hex": "#B3121F", "filtro": "Rojo" }, { "hex": "#FFFFFF", "filtro": "Blanco" }]
+      }
     ],
-    "tela": "Popelina de algodón",
-    "cuidados": ["Lavar a máquina en agua fría", "Planchar a temperatura media"],
-    "descripcion": "Camisa de cuello solapa con ribete y pantalón recto.",
+    "tela": "Piel de durazno",
+    "cuidados": [],
+    "descripcion": "Conjunto de blusa roja de tiras con moño blanco satinado y pantalón largo blanco, estampado con corazones rojos y puntos negros. La tela es suave al tacto y el pantalón tiene resorte en la cintura.",
     "fotos": [
-      { "src": "/fotos/provisional-8.svg", "alt": "Foto provisional de la pijama camisera de pantalón" }
+      { "src": "/fotos/pijama-corazones-1-frente.webp", "alt": "Blusa roja de tiras con moño blanco sobre el pantalón largo blanco con corazones rojos y puntos negros" }
     ],
-    "destacado": true,
+    "destacado": 3,
+    "disponible": true
+  },
+  {
+    "slug": "pijama-satin-rosa",
+    "nombre": "Pijama Satín Rosa",
+    "categoria": { "slug": "pijamas", "nombre": "Pijamas" },
+    "tipo": "Short",
+    "precio": 49000,
+    "tallas": ["M"],
+    "colores": [
+      {
+        "nombre": "Rosa",
+        "tonos": [{ "hex": "#E27A86", "filtro": "Rosado" }]
+      }
+    ],
+    "tela": "Satín",
+    "cuidados": [],
+    "descripcion": "Conjunto de blusa de tiras ajustables y short en satín rosa. La blusa lleva un moño satinado en tono claro en el escote y resorte en la espalda. El short tiene resorte en la cintura.",
+    "fotos": [
+      { "src": "/fotos/pijama-satin-rosa-1-frente.webp", "alt": "Blusa de tiras de satín rosa con moño claro en el escote y short de satín rosa con resorte" },
+      { "src": "/fotos/pijama-satin-rosa-2-espalda.webp", "alt": "Espalda de la blusa de satín rosa, con resorte y tiras ajustables, y el short doblado encima" },
+      { "src": "/fotos/pijama-satin-rosa-3-pareja.webp", "alt": "Dos pijamas de blusa de tiras y short, una rosa y una negra. Satín negra y satín rosa, se venden por separado", "leyenda": "Satín negra y satín rosa, se venden por separado" }
+    ],
+    "disponible": true
+  },
+  {
+    "slug": "pijama-velvetin-rosa-con-encaje",
+    "nombre": "Pijama Velvetín Rosa con Encaje",
+    "categoria": { "slug": "pijamas", "nombre": "Pijamas" },
+    "tipo": "Short",
+    "precio": 49000,
+    "tallas": ["L"],
+    "colores": [
+      {
+        "nombre": "Rosa",
+        "tonos": [{ "hex": "#D28A90", "filtro": "Rosado" }]
+      }
+    ],
+    "tela": "Velvetín",
+    "cuidados": [],
+    "descripcion": "Conjunto de top de tiras y short en velvetín rosa. El top combina velvetín en el busto con encaje en la parte inferior, y el short tiene resorte en la cintura.",
+    "fotos": [
+      { "src": "/fotos/pijama-velvetin-rosa-con-encaje-1-frente.webp", "alt": "Top de tiras rosa con busto de velvetín y parte inferior de encaje, junto al short de velvetín doblado" },
+      { "src": "/fotos/pijama-velvetin-rosa-con-encaje-2-detalle.webp", "alt": "Short de velvetín rosa extendido, con resorte en la cintura, debajo del top de encaje" }
+    ],
+    "destacado": 6,
+    "disponible": true
+  },
+  {
+    "slug": "body-negro-corte-princesa",
+    "nombre": "Body Negro Corte Princesa",
+    "categoria": { "slug": "bodies", "nombre": "Bodies" },
+    "tipo": "Body",
+    "precio": 49000,
+    "tallas": ["Única"],
+    "colores": [
+      {
+        "nombre": "Negro",
+        "tonos": [{ "hex": "#1C1B1D", "filtro": "Negro" }]
+      }
+    ],
+    "tela": "Galleta",
+    "cuidados": [],
+    "descripcion": "Body negro sin mangas en tela galleta con textura geométrica. Tiene cuello redondo y corte princesa, con costuras que estilizan la figura.",
+    "fotos": [
+      { "src": "/fotos/body-negro-corte-princesa-1-frente.webp", "alt": "Body negro sin mangas, de cuello redondo y corte princesa, visto de frente" }
+    ],
+    "destacado": 7,
     "disponible": true
   }
 ]

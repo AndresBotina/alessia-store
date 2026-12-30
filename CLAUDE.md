@@ -29,6 +29,7 @@ WhatsApp.
 - `npm run dev`: desarrollo en http://localhost:3000
 - `npm run lint`
 - `npm run build`: genera el sitio estático en `out/`
+- `npm run fotos`: genera los WebP de `public/fotos/` desde `fotos-originales/`
 - Ver el export: `npx serve out` (sirve las rutas sin `.html`)
 
 ## Estructura
@@ -49,6 +50,7 @@ src/
     Navegacion.tsx             cliente: menú de escritorio y de celular
     PiePagina.tsx
     TarjetaProducto.tsx        enlaza a la ficha
+    MuestraColor.tsx           círculo de color, de uno o dos tonos
     FilaTarjetas.tsx           fila centrada para 1 a 4 tarjetas o más
     BotonWhatsApp.tsx          botón principal para escribir
     BotonFlotante.tsx          WhatsApp para dudas (oculto en la ficha)
@@ -65,6 +67,7 @@ src/
   config/tienda.ts             nombre, urlSitio, WhatsApp, Instagram, ciudad, horario
   config/contenido.ts          textos y fotos de Inicio, Nosotros y Contacto; datos de compra
   data/productos.json          fuente única de productos
+  data/orden-tallas.json       tallas que existen, en orden
   data/guias-tallas.json       guías por categoría (vacío: no hay medidas reales)
   lib/
     productos.ts               tipos, validación y categorías
@@ -74,7 +77,9 @@ src/
     guias-tallas.ts            tipo y validación de las guías de tallas
     ultimo-catalogo.ts         última URL y posición del catálogo (sessionStorage)
     formato.ts                 formatearPrecio
-public/fotos/                  fotos de producto (hoy, SVG provisionales)
+scripts/fotos.mjs              npm run fotos
+public/fotos/                  fotos de producto en WebP (generadas)
+fotos-originales/              fotos y datos.txt de cada prenda; NO está en git
 ```
 
 ## Datos
@@ -82,12 +87,25 @@ public/fotos/                  fotos de producto (hoy, SVG provisionales)
 - `src/data/productos.json` es la única fuente. El tipo `Producto` está en
   `src/lib/productos.ts`, que además valida los datos al compilar (slugs
   únicos, precio entero, hex válido, `alt` en cada foto, valores de filtro
-  sin slugs repetidos, tallas en un orden coherente entre productos): si algo
+  sin slugs repetidos, tallas incluidas en `orden-tallas.json`): si algo
   falla, `next build` falla.
 - Campos: `slug`, `nombre`, `categoria` (`{ slug, nombre }`), `tipo`,
-  `precio` (entero en COP), `tallas`, `colores` (`{ nombre, hex }`), `tela`,
-  `cuidados`, `descripcion`, `fotos` (`{ src, alt, color? }`), `destacado`,
-  `disponible`. Opcional: `tallasAgotadas`.
+  `precio` (entero en COP), `tallas`, `colores`, `tela`, `cuidados` (vacío: no
+  se muestra), `descripcion`, `fotos` (`{ src, alt, color?, leyenda? }`),
+  `disponible`. Opcionales: `tallasAgotadas` y `destacado` (puesto único, desde
+  1: orden en el inicio y en "Destacados").
+- Un color es `{ nombre, tonos: [{ hex, filtro }] }`, con uno o dos tonos.
+  `nombre` ("Rosado y café") se muestra y va en el pedido; `filtro` ("Rosado",
+  "Café") es el color con que se busca. La muestra del filtro es el tono del
+  primer producto que lo usa.
+- Una talla doble ("S-M") se muestra y se pide tal cual, pero al filtrar
+  cuenta como S y como M.
+- Las fotos de `public/fotos/` no se editan a mano: salen de la sección
+  "Fotos:" de cada `datos.txt` con `npm run fotos` (opciones: `girar 90`,
+  `corregir crema`). Son 3:4, como las
+  originales. Una prenda con "Publicar: no" no va en `productos.json` ni en
+  `public/`.
+- No mencionar en los textos la moña del pelo que sale en las fotos.
 - `tallasAgotadas` debe ser parte de `tallas`; si se agotan todas, se usa
   `disponible: false`. El `color` de una foto debe ser un color del producto.
 - Guía de tallas: `{ "<categoria.slug>": { "columnas": [...], "filas":
@@ -112,9 +130,9 @@ llevar a una página que exista.
 
 - Un dato vacío de `contenido.ts` o `tienda.ts` no se muestra; si falta todo
   un bloque, tampoco aparece. Nunca rellenarlo con datos inventados.
-- "Tipos" muestra tipos con una sola categoría y categorías cuando hay
-  varias. Evita repetir las fotos de "Destacadas" si hay otra del grupo.
-- Destacadas: hasta 4 con `destacado: true` y disponibles.
+- "Tipos" muestra los tipos de la categoría de la portada; pasa a categorías
+  cuando al menos 2 tienen 3 productos disponibles o más. Evita repetir las fotos de "Nuestras prendas" si hay otra del grupo.
+- "Nuestras prendas": hasta 8 disponibles, por su puesto en `destacado`.
 - El botón flotante siempre está visible (salvo en la ficha). `globals.css`
   reserva su espacio en `[data-fin-pagina]` y respeta el área segura.
 
@@ -127,7 +145,8 @@ llevar a una página que exista.
   filtro con una sola opción no se muestra. Los agotados van al final.
 - Un producto no sale al filtrar por una talla que tiene agotada. Una talla
   que ningún producto disponible puede vender no aparece en el filtro.
-- El orden de las tallas se deduce del orden en `tallas` de cada producto.
+- Las tallas van en el orden de `orden-tallas.json`; una talla nueva se agrega
+  ahí. Con un solo producto no se muestra el orden.
 - `useSearchParams` obliga a un `<Suspense>`: su fallback es `VistaCatalogo`
   sin `onCambiar`, con **todos** los productos y el espacio de los controles
   reservado (oculto sin JavaScript con `noscript:`). Si cambia la vista,
@@ -152,6 +171,8 @@ llevar a una página que exista.
 - "Volver al catálogo" navega a la última URL del catálogo de esa categoría y
   restaura la posición; no usa el historial. Sin visita previa, va a la
   categoría.
+- "También te puede gustar" completa con otras categorías si la del producto
+  tiene menos de 2 disponibles.
 - `data-ficha` activa en `globals.css` el espacio de la barra fija de pedido
   y oculta el botón flotante.
 
@@ -184,7 +205,9 @@ llevar a una página que exista.
 - Sin emojis en la interfaz. Sin librerías innecesarias.
 - No inventar reseñas, descuentos, testimonios ni datos del negocio. Lo que
   falte va como TODO en `src/config/tienda.ts`.
-- Fotos provisionales neutras y propias; nunca imágenes de otras marcas.
+- Nunca usar imágenes tomadas de otras tiendas. La regla no aplica a las
+  etiquetas de la mercancía propia: se revenden prendas de marca Doral y su
+  etiqueta puede verse en las fotos.
 
 ## Pendientes (TODO)
 
@@ -194,9 +217,7 @@ llevar a una página que exista.
 - `src/config/tienda.ts`: cambiar `urlSitio` (hoy
   `https://alessia-quality.vercel.app`) por el dominio definitivo y llenar el
   usuario de Instagram (vacío: el enlace no se muestra).
-- Reemplazar las fotos provisionales de `public/fotos/` y las tallas agotadas
-  de ejemplo de `productos.json`.
 - Medidas reales para `src/data/guias-tallas.json`.
 - `src/config/tienda.ts`: ciudad y horario.
-- `src/config/contenido.ts`: envíos, cambios, medios de pago, foto de portada,
-  y texto y foto de Nosotros.
+- `src/config/contenido.ts`: envíos, cambios, medios de pago, y
+  texto y foto de Nosotros (hoy sin foto).

@@ -77,8 +77,11 @@ export default function VistaCatalogo({
         </aside>
       )}
 
-      {/* El alto mínimo evita que el pie de página salte con pocos resultados. */}
-      <section aria-label="Productos" className="min-h-dvh min-w-0 flex-1">
+      {/* El alto mínimo evita que el pie de página salte al filtrar. */}
+      <section
+        aria-label="Productos"
+        className={`min-w-0 flex-1 ${filtros.length > 0 ? "min-h-dvh" : ""}`}
+      >
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
           {filtros.length > 0 && (
             <div className={`lg:hidden ${claseControles}`}>
@@ -109,23 +112,25 @@ export default function VistaCatalogo({
             </span>
           </p>
 
-          <div className={`flex items-center gap-2 lg:ml-auto ${claseControles}`}>
-            <label htmlFor={idOrden} className="max-sm:sr-only">
-              Ordenar por
-            </label>
-            <select
-              id={idOrden}
-              value={orden}
-              onChange={(e) => onCambiar?.({ seleccion, orden: e.target.value as Orden })}
-              className="h-11 rounded-md border border-texto/70 bg-superficie px-3"
-            >
-              {ORDENES.map((o) => (
-                <option key={o.valor} value={o.valor}>
-                  {o.nombre}
-                </option>
-              ))}
-            </select>
-          </div>
+          {productos.length > 1 && (
+            <div className={`flex items-center gap-2 lg:ml-auto ${claseControles}`}>
+              <label htmlFor={idOrden} className="max-sm:sr-only">
+                Ordenar por
+              </label>
+              <select
+                id={idOrden}
+                value={orden}
+                onChange={(e) => onCambiar?.({ seleccion, orden: e.target.value as Orden })}
+                className="h-11 rounded-md border border-texto/70 bg-superficie px-3"
+              >
+                {ORDENES.map((o) => (
+                  <option key={o.valor} value={o.valor}>
+                    {o.nombre}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
         </div>
 
         {activos.length > 0 && (

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import MuestraColor from "@/components/MuestraColor";
 import { formatearPrecio } from "@/lib/formato";
 import type { ProductoCatalogo } from "@/lib/catalogo";
 
@@ -26,7 +27,7 @@ export default function TarjetaProducto({
 
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-borde bg-superficie has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-acento">
-      <div className="relative aspect-[4/5] overflow-hidden bg-fondo">
+      <div className="relative aspect-[3/4] overflow-hidden bg-fondo">
         <Image
           src={foto.src}
           alt={foto.alt}
@@ -56,13 +57,10 @@ export default function TarjetaProducto({
         </p>
         <ul className="mt-auto flex items-center gap-1.5 pt-1.5" aria-label="Colores">
           {visibles.map((c) => (
-            <li key={c.nombre} className="flex">
-              <span
-                aria-hidden="true"
-                className="h-5 w-5 rounded-full ring-1 ring-texto/30"
-                style={{ backgroundColor: c.hex }}
-              />
-              <span className="sr-only">{c.nombre}</span>
+            <li key={c.nombre} className="flex items-center gap-2 text-sm">
+              <MuestraColor tonos={c.tonos} />
+              {/* Con varios colores solo caben las muestras. */}
+              <span className={producto.colores.length > 1 ? "sr-only" : ""}>{c.nombre}</span>
             </li>
           ))}
           {restantes.length > 0 && (

@@ -1,3 +1,4 @@
+import ordenTallas from "@/data/orden-tallas.json";
 import type { Producto } from "@/lib/productos";
 
 // Lógica pura del catálogo: opciones, URL, filtrado y orden. La usan el
@@ -55,52 +56,18 @@ export function aSlug(texto: string): string {
     .replace(/^-|-$/g, "");
 }
 
-/**
- * Deduce el orden de las tallas a partir del orden que traen dentro de cada
- * producto. Falla si dos productos (o una cadena de ellos) se contradicen.
- */
+/** "S-M" sirve para S y para M: al filtrar cuenta en las dos. */
+function tallasSueltas(tallas: string[]): string[] {
+  return tallas.flatMap((t) => t.split("-"));
+}
+
+/** Tallas sueltas de la lista, en el orden de orden-tallas.json. */
 function ordenarTallas(lista: ProductoCatalogo[]): string[] {
-  // anteriores.get("M").get("S") = producto donde S va justo antes de M
-  const anteriores = new Map<string, Map<string, string>>();
-  for (const p of lista) {
-    p.tallas.forEach((talla, i) => {
-      const previas = anteriores.get(talla) ?? new Map<string, string>();
-      anteriores.set(talla, previas);
-      if (i > 0 && !previas.has(p.tallas[i - 1])) previas.set(p.tallas[i - 1], p.slug);
-    });
+  const usadas = new Set(lista.flatMap((p) => tallasSueltas(p.tallas)));
+  for (const t of usadas) {
+    if (!ordenTallas.includes(t)) throw new Error(`la talla "${t}" no está en orden-tallas.json`);
   }
-
-  const ordenadas: string[] = [];
-  const pendientes = new Set(anteriores.keys());
-  const previasPendientes = (talla: string) =>
-    [...anteriores.get(talla)!].filter(([previa]) => pendientes.has(previa));
-
-  while (pendientes.size > 0) {
-    const siguiente = [...pendientes].find((t) => previasPendientes(t).length === 0);
-    if (siguiente !== undefined) {
-      ordenadas.push(siguiente);
-      pendientes.delete(siguiente);
-      continue;
-    }
-
-    // Todas tienen una anterior pendiente: hay un ciclo. Lo recorremos hacia
-    // atrás para nombrar en el error los productos que se contradicen.
-    const camino = [[...pendientes][0]];
-    const motivos: string[] = [];
-    for (;;) {
-      const actual = camino[camino.length - 1];
-      const [previa, slug] = previasPendientes(actual)[0];
-      motivos.push(`"${previa}" antes de "${actual}" en ${slug}`);
-      const inicio = camino.indexOf(previa);
-      if (inicio >= 0) {
-        throw new Error(
-          `el orden de las tallas se contradice: ${motivos.slice(inicio).reverse().join("; ")}`,
-        );
-      }
-      camino.push(previa);
-    }
-  }
-  return ordenadas;
+  return ordenTallas.filter((t) => usadas.has(t));
 }
 
 /** Quita repetidos y falla si dos valores distintos comparten slug. */
@@ -125,7 +92,7 @@ function crearOpciones(titulo: string, valores: Omit<Opcion, "slug">[]): Opcion[
 /** Filtros de una lista de productos. Omite los que tienen una sola opción. */
 export function obtenerFiltros(lista: ProductoCatalogo[]): Filtro[] {
   // Una talla que no se puede pedir en ningún producto disponible no se ofrece.
-  const pedibles = new Set(lista.filter((p) => p.disponible).flatMap(tallasPedibles));
+  const pedibles = new Set(lista.filter((p) => p.disponible).flatMap((p) => tallasSueltas(tallasPedibles(p))));
 
   const filtros: Filtro[] = [
     {
@@ -143,7 +110,13 @@ export function obtenerFiltros(lista: ProductoCatalogo[]): Filtro[] {
     {
       clave: "color",
       titulo: "Color",
-      opciones: crearOpciones("Color", lista.flatMap((p) => p.colores)),
+      // La muestra es el tono del primer producto con ese color.
+      opciones: crearOpciones(
+        "Color",
+        lista.flatMap((p) =>
+          p.colores.flatMap((c) => c.tonos.map((t) => ({ nombre: t.filtro, hex: t.hex }))),
+        ),
+      ),
     },
   ];
   return filtros.filter((f) => f.opciones.length > 1);
@@ -197,9 +170,17 @@ export function filtrarProductos<P extends ProductoCatalogo>(lista: P[], selecci
   return lista.filter(
     (p) =>
       cumple("tipo", [p.tipo]) &&
-      cumple("talla", tallasPedibles(p)) &&
-      cumple("color", p.colores.map((c) => c.nombre)),
+      cumple("talla", tallasSueltas(tallasPedibles(p))) &&
+      cumple("color", p.colores.flatMap((c) => c.tonos.map((t) => t.filtro))),
   );
+}
+
+/** Los destacados primero, por su puesto; el resto conserva el orden de los datos. */
+export function porDestacado(
+  a: Pick<Producto, "destacado">,
+  b: Pick<Producto, "destacado">,
+): number {
+  return (a.destacado ?? Number.MAX_SAFE_INTEGER) - (b.destacado ?? Number.MAX_SAFE_INTEGER);
 }
 
 /** Los agotados van siempre al final; los empates conservan el orden de los datos. */
@@ -208,7 +189,7 @@ export function ordenarProductos<P extends ProductoCatalogo>(lista: P[], orden: 
     if (a.disponible !== b.disponible) return a.disponible ? -1 : 1;
     if (orden === "precio-asc") return a.precio - b.precio;
     if (orden === "precio-desc") return b.precio - a.precio;
-    return Number(b.destacado) - Number(a.destacado);
+    return porDestacado(a, b);
   });
 }
 

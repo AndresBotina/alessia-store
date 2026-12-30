@@ -1,5 +1,5 @@
 import { contenido } from "@/config/contenido";
-import { obtenerFiltros } from "@/lib/catalogo";
+import { obtenerFiltros, porDestacado } from "@/lib/catalogo";
 import {
   obtenerCategoria,
   obtenerCategorias,
@@ -26,9 +26,12 @@ for (const [donde, foto] of [
 
 export type TarjetaInicio = { href: string; nombre: string; foto: Foto };
 
-/** Hasta 4 productos destacados que se pueden pedir. */
+/** Hasta 8 productos destacados que se pueden pedir, por su puesto. */
 export function destacadasInicio(): Producto[] {
-  return productos.filter((p) => p.destacado && p.disponible).slice(0, 4);
+  return productos
+    .filter((p) => p.destacado !== undefined && p.disponible)
+    .sort(porDestacado)
+    .slice(0, 8);
 }
 
 /**
@@ -47,13 +50,27 @@ function elegirFoto(lista: Producto[], usadas: Set<string>): Foto {
   return candidatas.find((f) => !usadas.has(f.src)) ?? candidatas[0];
 }
 
+function tiposDeCategoria(slug: string) {
+  const lista = productosDeCategoria(slug);
+  const tipos = obtenerFiltros(lista).find((f) => f.clave === "tipo")?.opciones ?? [];
+  return tipos.map((t) => ({
+    href: `/catalogo/${slug}?tipo=${t.slug}`,
+    nombre: t.nombre,
+    lista: lista.filter((p) => p.tipo === t.nombre),
+  }));
+}
+
 /**
- * Con una sola categoría, una tarjeta por tipo que abre el catálogo filtrado.
- * Con varias, una por categoría. Omite los grupos sin productos disponibles.
+ * Una tarjeta por tipo de la categoría de la portada, que abre el catálogo
+ * filtrado. Cuando al menos 2 categorías tienen 3 productos disponibles o más,
+ * una por categoría. Omite los grupos sin productos disponibles.
  */
 export function tarjetasInicio(): { porCategoria: boolean; tarjetas: TarjetaInicio[] } {
   const categorias = obtenerCategorias();
-  const porCategoria = categorias.length > 1;
+  const porCategoria =
+    categorias.filter(
+      (c) => productosDeCategoria(c.slug).filter((p) => p.disponible).length >= 3,
+    ).length >= 2;
   const usadas = new Set(destacadasInicio().map((p) => p.fotos[0].src));
 
   const grupos = porCategoria
@@ -62,18 +79,10 @@ export function tarjetasInicio(): { porCategoria: boolean; tarjetas: TarjetaInic
         nombre: c.nombre,
         lista: productosDeCategoria(c.slug),
       }))
-    : categorias.flatMap((c) => {
-        const lista = productosDeCategoria(c.slug);
-        const tipos = obtenerFiltros(lista).find((f) => f.clave === "tipo")?.opciones ?? [];
-        return tipos.map((t) => ({
-          href: `/catalogo/${c.slug}?tipo=${t.slug}`,
-          nombre: t.nombre,
-          lista: lista.filter((p) => p.tipo === t.nombre),
-        }));
-      });
+    : tiposDeCategoria(contenido.portada.categoria);
 
   const tarjetas = grupos.flatMap(({ href, nombre, lista }) => {
-    const disponibles = lista.filter((p) => p.disponible);
+    const disponibles = lista.filter((p) => p.disponible).sort(porDestacado);
     return disponibles.length > 0 ? [{ href, nombre, foto: elegirFoto(disponibles, usadas) }] : [];
   });
   return { porCategoria, tarjetas };

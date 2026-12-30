@@ -50,16 +50,18 @@ export default async function PaginaProducto({ params }: PageProps<"/producto/[s
           </h2>
           <p className="mt-2 max-w-prose">{producto.tela}</p>
         </section>
-        <section aria-labelledby="titulo-cuidados">
-          <h2 id="titulo-cuidados" className="text-xl font-semibold">
-            Cuidados
-          </h2>
-          <ul className="mt-2 list-disc space-y-1 pl-5">
-            {producto.cuidados.map((c) => (
-              <li key={c}>{c}</li>
-            ))}
-          </ul>
-        </section>
+        {producto.cuidados.length > 0 && (
+          <section aria-labelledby="titulo-cuidados">
+            <h2 id="titulo-cuidados" className="text-xl font-semibold">
+              Cuidados
+            </h2>
+            <ul className="mt-2 list-disc space-y-1 pl-5">
+              {producto.cuidados.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
+          </section>
+        )}
       </FichaProducto>
 
       {relacionados.length > 0 && (

@@ -19,6 +19,7 @@ type Props = {
  */
 export default function Galeria({ fotos, nombre, pistaRef, indice, onIndice, onElegir }: Props) {
   const varias = fotos.length > 1;
+  const conLeyenda = fotos.find((f) => f.leyenda);
 
   // Al girar el celular o cambiar el ancho, conserva la foto que se veía.
   useEffect(() => {
@@ -44,7 +45,7 @@ export default function Galeria({ fotos, nombre, pistaRef, indice, onIndice, onE
           className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain outline-none [scrollbar-width:none]"
         >
           {fotos.map((f, i) => (
-            <li key={f.src} className="relative aspect-[4/5] w-full shrink-0 snap-center snap-always">
+            <li key={f.src} className="relative aspect-[3/4] w-full shrink-0 snap-center snap-always">
               <Image
                 src={f.src}
                 alt={f.alt}
@@ -67,6 +68,13 @@ export default function Galeria({ fotos, nombre, pistaRef, indice, onIndice, onE
         )}
       </div>
 
+      {/* Ocupa su espacio aunque se vea otra foto, para que nada salte. */}
+      {conLeyenda && (
+        <p className={`mt-2 text-center text-sm ${fotos[indice]?.leyenda ? "" : "invisible"}`}>
+          {fotos[indice]?.leyenda ?? conLeyenda.leyenda}
+        </p>
+      )}
+
       {varias && (
         <ul aria-label="Miniaturas" className="mt-3 hidden flex-wrap gap-3 lg:flex noscript:hidden">
           {fotos.map((f, i) => (
@@ -75,7 +83,7 @@ export default function Galeria({ fotos, nombre, pistaRef, indice, onIndice, onE
                 type="button"
                 onClick={() => onElegir(i)}
                 aria-current={i === indice ? "true" : undefined}
-                className="relative block aspect-[4/5] w-20 overflow-hidden rounded-md border-2 border-transparent opacity-80 hover:opacity-100 aria-current:border-acento aria-current:opacity-100"
+                className="relative block aspect-[3/4] w-20 overflow-hidden rounded-md border-2 border-transparent opacity-80 hover:opacity-100 aria-current:border-acento aria-current:opacity-100"
               >
                 <Image src={f.src} alt="" fill sizes="80px" className="object-cover" />
                 <span className="sr-only">

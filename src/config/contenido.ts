@@ -28,18 +28,22 @@ export const contenido: Contenido = {
     frase: "Elige tu modelo, talla y color, y haz tu pedido por WhatsApp.",
     boton: "Ver pijamas",
     categoria: "pijamas",
-    // TODO: foto real. Se recorta distinto en celular (horizontal) y en
-    // computador (casi cuadrada): deja lo importante en el centro.
-    foto: { src: "/fotos/provisional-portada.svg", alt: "Foto provisional de la portada" },
+    // Se recorta distinto en celular (horizontal) y en computador (casi
+    // cuadrada): lo importante debe quedar en el centro o
+    // un poco más arriba.
+    foto: {
+      src: "/fotos/pijama-mantequilla-con-monos-1-frente.webp",
+      alt: "Pijama amarillo mantequilla de buso manga larga y short, con encaje y moños rosados",
+    },
   },
 
   tipos: {
     titulo: "Elige tu pijama",
-    // Se usa cuando la tienda tenga más de una categoría.
+    // Se usa cuando al menos 2 categorías tengan 3 productos o más.
     tituloCategorias: "Explora por categoría",
   },
 
-  destacadas: { titulo: "Destacadas", verTodas: "Ver todas" },
+  destacadas: { titulo: "Nuestras prendas", verTodas: "Ver todas" },
 
   compra: {
     titulo: "Antes de comprar",
@@ -60,11 +64,11 @@ export const contenido: Contenido = {
   nosotros: {
     // TODO: reemplazar por la historia real de la marca. Un texto por párrafo.
     parrafos: [
-      "Alessia es una tienda colombiana de pijamas. Aquí puedes ver cada modelo con sus tallas, colores y tela, y hacer tu pedido por WhatsApp.",
+      "Alessia es una tienda colombiana de pijamas y prendas cómodas. Aquí puedes ver cada modelo con sus tallas, colores y tela, y hacer tu pedido por WhatsApp.",
     ],
     invitacion: "¿Quieres saber algo más? Escríbenos.",
-    // TODO: foto real.
-    foto: { src: "/fotos/provisional-nosotros.svg", alt: "Foto provisional de la tienda" },
+    // TODO: foto real. Con null no se muestra ninguna.
+    foto: null,
   },
 
   contacto: {

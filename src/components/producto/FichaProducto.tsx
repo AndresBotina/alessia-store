@@ -94,7 +94,7 @@ export default function FichaProducto({ producto, guiaTallas, children }: Props)
               titulo="Color"
               nombre="color"
               grupoRef={colorRef}
-              opciones={colores.map((c) => ({ valor: c.nombre, hex: c.hex }))}
+              opciones={colores.map((c) => ({ valor: c.nombre, tonos: c.tonos }))}
               elegida={color}
               onElegir={elegirColor}
               error={intento && !color ? "Elige un color para hacer el pedido." : undefined}

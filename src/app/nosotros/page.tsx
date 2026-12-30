@@ -10,7 +10,9 @@ export default function Nosotros() {
   const { parrafos, invitacion, foto } = contenido.nosotros;
 
   return (
-    <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 sm:px-6 md:grid-cols-2 md:gap-12 md:py-16">
+    <div
+      className={`mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 sm:px-6 md:gap-12 md:py-16 ${foto ? "md:grid-cols-2" : ""}`}
+    >
       <div>
         <h1 className="text-3xl font-semibold sm:text-4xl">Nosotros</h1>
         {parrafos
@@ -30,7 +32,7 @@ export default function Nosotros() {
         )}
       </div>
       {foto && (
-        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl">
+        <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl">
           <Image
             src={foto.src}
             alt={foto.alt}

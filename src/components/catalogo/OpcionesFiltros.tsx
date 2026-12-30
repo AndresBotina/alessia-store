@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import MuestraColor from "@/components/MuestraColor";
 import type { Filtro, Seleccion } from "@/lib/catalogo";
 
 type Props = {
@@ -93,13 +94,7 @@ function GrupoFiltro({ filtro, elegidas, onAlternar, amplio }: PropsGrupo) {
               onChange={() => alternar(o.slug)}
               className="h-5 w-5 shrink-0 accent-acento"
             />
-            {o.hex && (
-              <span
-                aria-hidden="true"
-                className="h-5 w-5 shrink-0 rounded-full ring-1 ring-texto/30"
-                style={{ backgroundColor: o.hex }}
-              />
-            )}
+            {o.hex && <MuestraColor tonos={[{ hex: o.hex }]} />}
             <span className="min-w-0">{o.nombre}</span>
           </label>
         ))}

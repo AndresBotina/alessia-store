@@ -1,5 +1,5 @@
 import datos from "@/data/productos.json";
-import { obtenerFiltros, tallasPedibles } from "@/lib/catalogo";
+import { obtenerFiltros, porDestacado, tallasPedibles } from "@/lib/catalogo";
 
 export type Categoria = {
   /** Segmento de URL: /catalogo/[slug] */
@@ -8,9 +8,10 @@ export type Categoria = {
 };
 
 export type Color = {
+  /** Como se muestra en la tarjeta, la ficha y el pedido, p. ej. "Rosado y café" */
   nombre: string;
-  /** Formato #RRGGBB */
-  hex: string;
+  /** Uno o dos tonos. `hex` es #RRGGBB y `filtro`, el color con que se busca. */
+  tonos: { hex: string; filtro: string }[];
 };
 
 export type Foto = {
@@ -20,6 +21,8 @@ export type Foto = {
   alt: string;
   /** Nombre de uno de los colores del producto: al elegirlo se muestra esta foto */
   color?: string;
+  /** Texto visible debajo de la foto en la ficha */
+  leyenda?: string;
 };
 
 export type Producto = {
@@ -29,6 +32,7 @@ export type Producto = {
   tipo: string;
   /** Pesos colombianos, entero sin decimales */
   precio: number;
+  /** Sueltas ("M", "Única") o dobles ("S-M"). Deben estar en orden-tallas.json */
   tallas: string[];
   /** Tallas de `tallas` que hoy no se pueden pedir */
   tallasAgotadas?: string[];
@@ -37,7 +41,8 @@ export type Producto = {
   cuidados: string[];
   descripcion: string;
   fotos: Foto[];
-  destacado: boolean;
+  /** Puesto en el inicio y en el orden "Destacados": 1 va primero. Sin él, no se destaca. */
+  destacado?: number;
   disponible: boolean;
 };
 
@@ -51,6 +56,7 @@ const HEX = /^#[0-9A-Fa-f]{6}$/;
 function validar(lista: Producto[]): Producto[] {
   const slugs = new Set<string>();
   const nombresCategoria = new Map<string, string>();
+  const puestos = new Set<number>();
 
   for (const p of lista) {
     const donde = `productos.json (${p.slug || "sin slug"})`;
@@ -67,6 +73,15 @@ function validar(lista: Producto[]): Producto[] {
 
     if (!Number.isInteger(p.precio) || p.precio <= 0) {
       throw new Error(`${donde}: el precio debe ser un entero positivo en COP`);
+    }
+    if (p.destacado !== undefined) {
+      if (!Number.isInteger(p.destacado) || p.destacado < 1) {
+        throw new Error(`${donde}: "destacado" debe ser un entero desde 1`);
+      }
+      if (puestos.has(p.destacado)) {
+        throw new Error(`${donde}: el puesto destacado ${p.destacado} está repetido`);
+      }
+      puestos.add(p.destacado);
     }
     if (p.fotos.length === 0) throw new Error(`${donde}: necesita al menos una foto`);
     for (const f of p.fotos) {
@@ -87,11 +102,16 @@ function validar(lista: Producto[]): Producto[] {
       throw new Error(`${donde}: todas las tallas están agotadas; usa "disponible": false`);
     }
     for (const c of p.colores) {
-      if (!HEX.test(c.hex)) throw new Error(`${donde}: color "${c.nombre}" con hex inválido`);
+      if (c.tonos.length < 1 || c.tonos.length > 2) {
+        throw new Error(`${donde}: color "${c.nombre}" debe tener uno o dos tonos`);
+      }
+      if (!c.tonos.every((t) => HEX.test(t.hex))) {
+        throw new Error(`${donde}: color "${c.nombre}" con hex inválido`);
+      }
     }
   }
 
-  // Slugs de filtros sin choques y tallas en un orden coherente.
+  // Slugs de filtros sin choques y tallas conocidas.
   for (const [slug, nombre] of nombresCategoria) {
     try {
       obtenerFiltros(lista.filter((p) => p.categoria.slug === slug));
@@ -135,10 +155,23 @@ export function obtenerProducto(slug: string): Producto | undefined {
   return productos.find((p) => p.slug === slug);
 }
 
-/** De la misma categoría y disponibles; primero los del mismo tipo. */
+/**
+ * De la misma categoría y disponibles; primero los del mismo tipo. Si la
+ * categoría tiene menos de 2 disponibles, completa con otras categorías.
+ */
 export function productosRelacionados(producto: Producto, maximo = 4): Producto[] {
-  return productosDeCategoria(producto.categoria.slug)
-    .filter((p) => p.disponible && p.slug !== producto.slug)
-    .sort((a, b) => Number(b.tipo === producto.tipo) - Number(a.tipo === producto.tipo))
+  const disponibles = productos.filter((p) => p.disponible);
+  const deLaCategoria = disponibles.filter((p) => p.categoria.slug === producto.categoria.slug);
+  const otras =
+    deLaCategoria.length < 2
+      ? disponibles.filter((p) => p.categoria.slug !== producto.categoria.slug).sort(porDestacado)
+      : [];
+  return [
+    ...deLaCategoria.sort(
+      (a, b) => Number(b.tipo === producto.tipo) - Number(a.tipo === producto.tipo),
+    ),
+    ...otras,
+  ]
+    .filter((p) => p.slug !== producto.slug)
     .slice(0, maximo);
 }

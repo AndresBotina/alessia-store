@@ -1,6 +1,8 @@
 import type { RefObject } from "react";
+import MuestraColor from "@/components/MuestraColor";
+import type { Color } from "@/lib/productos";
 
-type Opcion = { valor: string; hex?: string; agotada?: boolean };
+type Opcion = { valor: string; tonos?: Color["tonos"]; agotada?: boolean };
 
 type Props = {
   titulo: string;
@@ -48,13 +50,7 @@ export default function GrupoOpciones({
               onChange={() => onElegir(o.valor)}
               className="sr-only"
             />
-            {o.hex && (
-              <span
-                aria-hidden="true"
-                className="h-5 w-5 rounded-full ring-1 ring-texto/30"
-                style={{ backgroundColor: o.hex }}
-              />
-            )}
+            {o.tonos && <MuestraColor tonos={o.tonos} />}
             <span className={o.agotada ? "line-through" : ""}>{o.valor}</span>
             {o.agotada && <span className="text-xs">agotada</span>}
           </label>

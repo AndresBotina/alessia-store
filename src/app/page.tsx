@@ -36,7 +36,7 @@ export default function Inicio() {
               fill
               preload
               sizes="(min-width: 768px) 50vw, 100vw"
-              className="object-cover"
+              className="object-cover object-[50%_25%]"
             />
           </div>
         )}
@@ -69,7 +69,7 @@ export default function Inicio() {
               clave: t.href,
               contenido: (
                 <div className="group relative rounded-2xl has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-acento">
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-2xl">
+                  <div className="relative aspect-[3/4] overflow-hidden rounded-2xl">
                     <Image
                       src={t.foto.src}
                       alt={t.foto.alt}
