@@ -77,7 +77,7 @@ export const contenido: Contenido = {
     // Un texto por párrafo.
     parrafos: [
       "Alessia es una tienda colombiana de prendas lindas, cómodas y a buen precio. Escogemos cada pijama pensando en esos ratos que son solo tuyos: dormir rico, descansar el domingo o quedarte en casa sintiéndote bonita.",
-      "Nos encantan los moños, los encajes y las telas suaves, y queremos que encuentres algo que te den ganas de estrenar esta misma noche.",
+      "Nos encantan los moños, los encajes y las telas suaves, y queremos que encuentres algo que te dé ganas de estrenar esta misma noche.",
     ],
     invitacion: "¿Te gustó alguna? Escríbenos por WhatsApp y te ayudamos a elegir.",
     // TODO: foto real. Con null no se muestra ninguna.

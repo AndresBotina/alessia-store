@@ -3,8 +3,10 @@ import { DM_Sans, Fraunces } from "next/font/google";
 import BotonFlotante from "@/components/BotonFlotante";
 import Encabezado from "@/components/Encabezado";
 import PiePagina from "@/components/PiePagina";
+import { contenido } from "@/config/contenido";
 import { tienda } from "@/config/tienda";
 import { CLAVES_FILTRO } from "@/lib/catalogo";
+import { imagenCompartir } from "@/lib/compartir";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -20,11 +22,20 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(tienda.urlSitio),
   title: {
     default: `${tienda.nombre} | Pijamas`,
     template: `%s | ${tienda.nombre}`,
   },
   description: "Catálogo de pijamas. Haz tu pedido por WhatsApp.",
+  // Las páginas que no definen openGraph (todas menos las fichas) usan este.
+  openGraph: {
+    type: "website",
+    siteName: tienda.nombre,
+    locale: "es_CO",
+    images: [imagenCompartir("inicio", `${tienda.nombre}. ${contenido.portada.titulo}`)],
+  },
+  twitter: { card: "summary_large_image" },
   robots: tienda.sitioProvisional ? { index: false, follow: false } : undefined,
 };
 

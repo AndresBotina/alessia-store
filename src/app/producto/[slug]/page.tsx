@@ -5,6 +5,9 @@ import TablaTallas from "@/components/producto/TablaTallas";
 import VolverCatalogo from "@/components/producto/VolverCatalogo";
 import TarjetaProducto from "@/components/TarjetaProducto";
 import { contenido } from "@/config/contenido";
+import { tienda } from "@/config/tienda";
+import { imagenCompartir } from "@/lib/compartir";
+import { formatearPrecio } from "@/lib/formato";
 import { obtenerGuiaTallas } from "@/lib/guias-tallas";
 import { obtenerProducto, productos, productosRelacionados } from "@/lib/productos";
 
@@ -19,7 +22,22 @@ export async function generateMetadata({
   params,
 }: PageProps<"/producto/[slug]">): Promise<Metadata> {
   const producto = obtenerProducto((await params).slug);
-  return producto ? { title: producto.nombre, description: producto.descripcion } : {};
+  if (!producto) return {};
+  const { slug, nombre, descripcion } = producto;
+  const nombreYPrecio = `${nombre} · ${formatearPrecio(producto.precio)}`;
+  return {
+    title: nombre,
+    description: descripcion,
+    openGraph: {
+      type: "website",
+      siteName: tienda.nombre,
+      locale: "es_CO",
+      title: nombreYPrecio,
+      description: descripcion,
+      url: `/producto/${slug}`,
+      images: [imagenCompartir(slug, nombreYPrecio)],
+    },
+  };
 }
 
 export default async function PaginaProducto({ params }: PageProps<"/producto/[slug]">) {

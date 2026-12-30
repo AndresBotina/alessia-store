@@ -44,7 +44,10 @@ src/
     producto/[slug]/           una ficha por producto
     nosotros/  contacto/       textos en config/contenido.ts
     not-found.tsx              404 en español
-    icon.svg                   favicon
+    compartir/[imagen]/        imágenes para compartir enlaces (JPG, al compilar)
+    icon.svg  favicon.ico      ícono de la pestaña
+    apple-icon.png             ícono del acceso directo en iPhone
+    manifest.ts                nombre e íconos del acceso directo en Android
   components/
     Encabezado.tsx             arma los enlaces (categorías desde los datos)
     Navegacion.tsx             cliente: menú de escritorio y de celular
@@ -76,9 +79,12 @@ src/
     mensajes.ts                textos que se envían por WhatsApp
     guias-tallas.ts            tipo y validación de las guías de tallas
     ultimo-catalogo.ts         última URL y posición del catálogo (sessionStorage)
+    compartir.ts               dirección y tamaño de las imágenes para compartir
     formato.ts                 formatearPrecio
+  fuentes/                     Fraunces y DM Sans en TTF, solo para esas imágenes
 scripts/fotos.mjs              npm run fotos
 public/fotos/                  fotos de producto en WebP (generadas)
+public/iconos/                 íconos de manifest.ts
 fotos-originales/              fotos y datos.txt de cada prenda; NO está en git
 ```
 
@@ -135,6 +141,17 @@ llevar a una página que exista.
 - "Nuestras prendas": hasta 8 disponibles, por su puesto en `destacado`.
 - El botón flotante siempre está visible (salvo en la ficha). `globals.css`
   reserva su espacio en `[data-fin-pagina]` y respeta el área segura.
+
+## Compartir e íconos
+
+- `/compartir/inicio.jpg` y `/compartir/<slug>.jpg` (1200x630, menos de 300 KB
+  o falla el build) se generan en cada `next build` con los datos actuales: no
+  se editan ni se guardan en git. Su dirección es completa y usa `urlSitio`.
+- Una página que defina su propio `openGraph` reemplaza todo el del layout:
+  debe repetir `siteName`, `locale` e `images`.
+- El ícono es la "A" de Fraunces, crema (`fondo`) sobre `acento`. Si cambia,
+  actualizar los cinco archivos: `icon.svg`, `favicon.ico`, `apple-icon.png` y
+  los dos de `public/iconos/`.
 
 ## Catálogo
 
