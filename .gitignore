@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# fotos originales y datos de las prendas (solo en este computador)
+/fotos-originales/
