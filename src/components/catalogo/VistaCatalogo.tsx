@@ -67,7 +67,7 @@ export default function VistaCatalogo({
       {filtros.length > 0 && (
         <aside
           aria-label="Filtros"
-          className={`hidden w-56 shrink-0 self-start lg:sticky lg:top-4 lg:block lg:max-h-[calc(100dvh-2rem)] lg:overflow-y-auto lg:p-1 ${claseControles}`}
+          className={`hidden w-56 shrink-0 self-start lg:block lg:p-1 ${claseControles}`}
         >
           <OpcionesFiltros
             filtros={filtros}

@@ -134,8 +134,11 @@ llevar a una página que exista.
   comprobar que la carga siga sin saltos.
 - Si la URL trae filtros, un script de `layout.tsx` y `globals.css` ocultan
   esa grilla estática hasta que se apliquen (máximo 4 s).
-- Columna lateral desde `lg` (cambios inmediatos); por debajo, panel cuyo
-  borrador solo se aplica con "Ver N resultados".
+- Columna lateral desde `lg` (cambios inmediatos), sin desplazamiento propio:
+  se mueve con la página. Por debajo, panel cuyo borrador solo se aplica con
+  "Ver N resultados".
+- El filtro de color muestra 6 opciones y "Ver más colores"; un color elegido
+  siempre se ve, aunque esté entre los ocultos.
 - Abrir el panel agrega una entrada al historial para que Atrás solo lo
   cierre. Al aplicar se usa `router.replace` sobre esa entrada; al cerrar de
   otra forma se retira con `history.back()`.
